@@ -1,0 +1,3052 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="theme-color" content="#060A08" id="metaThemeColor">
+  <script>
+    (function () {
+      var mode = 'system';
+      try {
+        var saved = localStorage.getItem('app_theme');
+        if (saved === 'system' || saved === 'dark' || saved === 'light') mode = saved;
+      } catch (_) {}
+      var isLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      var resolved = mode === 'system' ? (isLight ? 'light' : 'dark') : mode;
+      var bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+      var html = document.documentElement;
+      html.setAttribute('data-theme', resolved);
+      html.style.backgroundColor = bgHex;
+      var meta = document.getElementById('metaThemeColor');
+      if (meta) meta.setAttribute('content', bgHex);
+    })();
+  </script>
+  <title>1099-NEC 2026 Threshold &amp; Payment-Rail Auditor | Zero-Upload Compliance Tool</title>
+  <!-- SEO & Social Discovery -->
+  <meta name="description" content="Audit 2026 Form 1099-NEC &amp; 1099-MISC obligations under the new $2,000 OBBBA threshold, unchanged $600/$10 exceptions, split payment rails, 24% backup withholding, and IRIS e-file rules—100% browser-local.">
+  <meta name="author" content="Harold Castro">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <link rel="canonical" href="https://haroldjpcastro.github.io/1099-rail-auditor/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://haroldjpcastro.github.io/1099-rail-auditor/">
+  <meta property="og:title" content="1099-NEC 2026 Threshold &amp; Payment-Rail Auditor">
+  <meta property="og:description" content="Catch the new $2,000 OBBBA rules, unchanged $600/$10 traps, ambiguous payment rails, and 24% backup-withholding gaps before Feb 1, 2027 — 100% browser-local.">
+  <meta property="og:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1099-NEC 2026 Threshold &amp; Payment-Rail Auditor">
+  <meta name="twitter:description" content="Zero-upload browser-local auditor for 2026 Form 1099-NEC/MISC thresholds, payment rails, and IRIS e-filing.">
+  <meta name="twitter:image" content="https://haroldjpcastro.github.io/assets/og-image.jpg">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "@id": "https://haroldjpcastro.github.io/1099-rail-auditor/#app",
+    "name": "1099-NEC 2026 Threshold & Payment-Rail Auditor",
+    "description": "Zero-login, 100% browser-local readiness auditor for 2026 Form 1099-NEC and 1099-MISC thresholds ($2,000 OBBBA shift plus unchanged $600/$10/$5,000 exceptions), payment-rail classification, 24% backup-withholding exposure, and IRIS mandatory e-file triggers.",
+    "url": "https://haroldjpcastro.github.io/1099-rail-auditor/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "mainEntityOfPage": "https://haroldjpcastro.github.io/tools/1099-rail-auditor/",
+    "author": {
+      "@type": "Person",
+      "@id": "https://haroldjpcastro.github.io/#harold-castro",
+      "name": "Harold Castro",
+      "url": "https://haroldjpcastro.github.io/"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+      --bg-base: #060A08;
+      --bg-elevated: #0B120F;
+      --bg-surface: rgba(13, 22, 18, 0.78);
+      --bg-surface-hover: rgba(19, 33, 27, 0.90);
+      --bg-subcard: rgba(16, 28, 23, 0.76);
+      --bg-input: rgba(8, 14, 11, 0.90);
+      --bg-topbar: rgba(6, 10, 8, 0.72);
+      --bg-modal: rgba(9, 16, 13, 0.96);
+
+      --glass-border: rgba(167, 243, 208, 0.10);
+      --glass-border-light: rgba(110, 231, 183, 0.24);
+      --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+      --emerald-deep: #064E3B;
+      --emerald-primary: #059669;
+      --emerald-bright: #10B981;
+      --emerald-glow: #34D399;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+
+      --accent-teal: #2DD4BF;
+      --accent-amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.34);
+      --amber-text: #FCD34D;
+
+      --accent-rose: #F43F5E;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --rose-border: rgba(244, 63, 94, 0.36);
+      --rose-text: #FDA4AF;
+
+      --text-main: #F4FBF7;
+      --text-secondary: #D1FAE5;
+      --text-muted: #94A89E;
+      --text-dim: #6B8277;
+
+      --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+      --title-muted-ink: #86A396;
+      --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+      --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+      --ambient-glow-1: rgba(5, 150, 105, 0.18);
+      --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+      --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+      --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+      --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+      --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    html[data-theme="light"], body[data-theme="light"] {
+      color-scheme: light;
+      --bg-base: #F3F7F5;
+      --bg-elevated: #FFFFFF;
+      --bg-surface: rgba(255, 255, 255, 0.88);
+      --bg-surface-hover: rgba(236, 253, 245, 0.80);
+      --bg-subcard: #EDF3F0;
+      --bg-input: #FFFFFF;
+      --bg-topbar: rgba(243, 247, 245, 0.74);
+      --bg-modal: rgba(255, 255, 255, 0.98);
+
+      --glass-border: rgba(6, 78, 59, 0.11);
+      --glass-border-light: rgba(5, 150, 105, 0.28);
+      --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+      --emerald-primary: #047857;
+      --emerald-bright: #059669;
+      --emerald-glow: #10B981;
+      --emerald-soft: rgba(5, 150, 105, 0.10);
+
+      --amber-soft: rgba(217, 119, 6, 0.10);
+      --amber-border: rgba(180, 83, 9, 0.30);
+      --amber-text: #92400E;
+
+      --rose-soft: rgba(225, 29, 72, 0.09);
+      --rose-border: rgba(190, 18, 60, 0.28);
+      --rose-text: #9F1239;
+
+      --text-main: #0B1913;
+      --text-secondary: #065F46;
+      --text-muted: #465B51;
+      --text-dim: #5F756A;
+
+      --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+      --title-muted-ink: #5A7166;
+      --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #064E3B 100%);
+      --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+      --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+      --ambient-glow-1: rgba(16, 185, 129, 0.10);
+      --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+      --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+      --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+      --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      background-color: #060A08;
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to bottom, var(--bg-base) 0%, transparent 96px),
+        linear-gradient(to top, var(--bg-base) 0%, transparent 140px),
+        radial-gradient(circle at 14% 14%, var(--ambient-glow-1) 0%, transparent 46%),
+        radial-gradient(circle at 86% 72%, var(--ambient-glow-2) 0%, transparent 44%);
+      background-repeat: no-repeat;
+      font-family: var(--font-ui);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html[data-theme="light"] {
+      background-color: #F3F7F5;
+      background-color: var(--bg-base);
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      min-height: 100svh;
+      min-height: 100dvh;
+      overflow-x: clip;
+      max-width: 100%;
+    }
+
+    body {
+      background-color: var(--bg-base);
+      background-image:
+        linear-gradient(to bottom, var(--bg-base) 0%, transparent 96px),
+        linear-gradient(to top, var(--bg-base) 0%, transparent 140px),
+        radial-gradient(circle at 14% 14%, var(--ambient-glow-1) 0%, transparent 46%),
+        radial-gradient(circle at 86% 72%, var(--ambient-glow-2) 0%, transparent 44%);
+      background-repeat: no-repeat;
+      color: var(--text-main);
+      font-size: 14px;
+      line-height: 1.5;
+      letter-spacing: -0.011em;
+    }
+
+    /* Safari 26+ top-edge status-bar canvas shim (no backdrop-filter) */
+    .safari-top-tint {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      height: 3px;
+      z-index: 51;
+      pointer-events: none;
+      background-color: var(--bg-base);
+    }
+
+    /* Frosted Sticky Topbar: blur isolated to .topbar-glass child */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: transparent;
+      padding-top: env(safe-area-inset-top, 0px);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .topbar-glass {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--bg-topbar);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 8px max(16px, env(safe-area-inset-right, 0px)) 8px max(16px, env(safe-area-inset-left, 0px));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--btn-primary-bg);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.02em;
+      box-shadow: var(--btn-shadow);
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(13.5px, 2.2vw, 15.5px);
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .brand-role {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    @media (max-width: 559px) {
+      .brand-role {
+        display: block;
+      }
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 14px;
+      max-width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--glass-border-light);
+      background: var(--bg-subcard);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: var(--specular-edge);
+      transition: transform 0.25s var(--ease-spring), background 0.2s ease, border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+      white-space: normal;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--emerald-glow);
+      transform: translateY(-1px);
+    }
+
+    @media (hover: none) {
+      .btn:hover { transform: none; }
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: #FFFFFF;
+      border-color: rgba(110, 231, 183, 0.35);
+      box-shadow: var(--btn-shadow);
+    }
+
+    .btn-primary:hover {
+      background: var(--btn-primary-hover);
+      border-color: rgba(167, 243, 208, 0.55);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 0 11px;
+      font-size: 12px;
+    }
+
+    .btn-icon {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 10px;
+    }
+
+    .btn-icon-nudge {
+      transition: transform 0.25s var(--ease-spring);
+      flex-shrink: 0;
+    }
+
+    .btn:hover .btn-icon-nudge {
+      transform: translateX(2px);
+    }
+
+    .btn-label-desktop {
+      display: inline;
+    }
+
+    @media (max-width: 479px) {
+      .btn-label-desktop {
+        display: none;
+      }
+      .topbar-inner {
+        padding-inline: max(12px, env(safe-area-inset-left, 0px)) max(12px, env(safe-area-inset-right, 0px));
+        gap: 8px;
+      }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px max(16px, env(safe-area-inset-right, 0px)) max(96px, calc(72px + env(safe-area-inset-bottom, 0px))) max(16px, env(safe-area-inset-left, 0px));
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 28px max(24px, env(safe-area-inset-right, 0px)) 56px max(24px, env(safe-area-inset-left, 0px));
+      }
+    }
+
+    /* Disclaimer Strip */
+    .disclaimer-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 9px 14px;
+      margin-bottom: 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-text);
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .disclaimer-strip strong {
+      font-weight: 700;
+    }
+
+    /* Specular Glass Card */
+    .glass-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      background-image: var(--card-wash);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--card-shadow), var(--specular-edge);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      overflow: hidden;
+    }
+
+    .specular-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border-radius: inherit;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(360px circle at var(--mouse-x, 50%) var(--mouse-y, 0%), rgba(52, 211, 153, 0.11), transparent 60%);
+    }
+
+    @media (hover: hover) {
+      .specular-card:hover::before {
+        opacity: 1;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      padding: 24px 20px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (min-width: 960px) {
+      .hero {
+        padding: 30px 28px;
+        grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border: 1px solid var(--glass-border-light);
+      background: var(--emerald-soft);
+      color: var(--emerald-bright);
+    }
+
+    .pill-sample {
+      display: none;
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+      font-family: var(--font-mono);
+      letter-spacing: 0.05em;
+    }
+
+    .pill-sample.is-visible {
+      display: inline-flex;
+    }
+
+    .pill-rose {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose-text);
+    }
+
+    .pill-amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber-text);
+    }
+
+    .pill-green {
+      background: var(--emerald-soft);
+      border-color: var(--glass-border-light);
+      color: var(--emerald-bright);
+    }
+
+    .pill-muted {
+      background: var(--bg-subcard);
+      border-color: var(--glass-border);
+      color: var(--text-muted);
+    }
+
+    h1.hero-title {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(24px, 4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      background: var(--title-gradient);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-title-muted {
+      color: var(--title-muted-ink);
+      -webkit-text-fill-color: var(--title-muted-ink);
+    }
+
+    .hero-sub {
+      margin: 0 0 18px;
+      font-size: 15px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 64ch;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .deadline-box {
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .deadline-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--emerald-bright);
+    }
+
+    .deadline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .deadline-item {
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-elevated);
+      border: 1px solid var(--glass-border);
+    }
+
+    .deadline-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .deadline-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 900px) {
+      .controls-bar {
+        grid-template-columns: auto minmax(150px, 190px) minmax(210px, 1fr) auto;
+      }
+    }
+
+    .control-group {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .segmented {
+      display: inline-grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--glass-border);
+      gap: 3px;
+    }
+
+    .segmented button {
+      min-height: 40px;
+      padding: 0 12px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .segmented button[aria-pressed="true"] {
+      background: var(--btn-primary-bg);
+      color: #FFFFFF;
+      box-shadow: var(--btn-shadow);
+    }
+
+    input, select, textarea {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      font-family: var(--font-ui);
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--bg-input);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      min-height: 42px;
+    }
+
+    /* (mobile/tablet >=16px auto-zoom guard declared after component overrides) */
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-bright);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+
+    input[type="range"] {
+      padding: 0;
+      min-height: 28px;
+      border: 0;
+      background: transparent;
+      accent-color: var(--emerald-bright);
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-readout {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      white-space: nowrap;
+    }
+
+    /* Alert Banners */
+    .alert-stack {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .alert-banner {
+      display: none;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      font-size: 13px;
+      line-height: 1.45;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .alert-banner.is-visible {
+      display: flex;
+    }
+
+    .alert-iris {
+      border-color: var(--rose-border);
+      background: var(--rose-soft);
+      color: var(--rose-text);
+    }
+
+    .alert-pii {
+      border-color: var(--glass-border-light);
+      background: var(--emerald-soft);
+      color: var(--text-secondary);
+    }
+
+    .alert-dup {
+      border-color: var(--amber-border);
+      background: var(--amber-soft);
+      color: var(--amber-text);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+    }
+
+    .metric-card {
+      padding: 16px;
+      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s var(--ease-spring), border-color 0.25s ease;
+    }
+
+    @media (hover: hover) {
+      .metric-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--card-shadow-hover), var(--specular-edge);
+        border-color: var(--glass-border-light);
+      }
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .metric-value {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .metric-value.is-emerald { color: var(--emerald-bright); }
+    .metric-value.is-amber { color: var(--amber-text); }
+    .metric-value.is-rose { color: var(--rose-text); }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .penalty-select {
+      margin-top: 8px;
+      min-height: 36px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-family: var(--font-mono);
+    }
+
+    /* Ingestion Panel */
+    .ingest-panel {
+      display: none;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .ingest-panel.is-open {
+      display: block;
+    }
+
+    .ingest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ingest-header h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .ingest-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 860px) {
+      .ingest-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      }
+    }
+
+    .dropzone {
+      border: 1.5px dashed var(--glass-border-light);
+      border-radius: var(--radius-md);
+      background: var(--bg-input);
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 170px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .dropzone.is-dragover {
+      border-color: var(--emerald-bright);
+      background: var(--emerald-soft);
+    }
+
+    .paste-area {
+      min-height: 132px;
+      resize: vertical;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .mapper-wrap {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--glass-border);
+    }
+
+    .mapper-wrap.is-visible {
+      display: block;
+    }
+
+    .mapper-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+      margin: 12px 0 14px;
+    }
+
+    .mapper-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .mapper-field label {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+    }
+
+    /* Ledger Section */
+    section {
+      scroll-margin-top: calc(76px + env(safe-area-inset-top, 0px));
+    }
+
+    .ledger-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ledger-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 1024px) {
+      .ledger-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tab-btn {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+      background: var(--bg-subcard);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--glass-border-light);
+      color: var(--text-main);
+    }
+
+    .tab-btn.is-active {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-bright);
+      color: var(--emerald-bright);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(128, 128, 128, 0.16);
+      color: inherit;
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .search-input-wrap {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .toggle-mask {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-mask input {
+      width: 18px;
+      height: 18px;
+      min-height: 18px;
+      padding: 0;
+      margin: 0;
+      accent-color: var(--emerald-bright);
+    }
+
+    /* Table */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-md);
+      background: var(--bg-elevated);
+    }
+
+    table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    thead th {
+      position: static;
+      background: var(--bg-subcard);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--glass-border);
+      white-space: nowrap;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--glass-border);
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: 0;
+    }
+
+    tbody tr td {
+      padding: 11px 12px;
+      vertical-align: middle;
+    }
+
+    tbody tr td:first-child {
+      border-left: 2px solid transparent;
+    }
+
+    tbody tr:hover {
+      background: var(--bg-surface-hover);
+    }
+
+    tbody tr:hover td:first-child {
+      border-left-color: var(--emerald-bright);
+    }
+
+    .num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .vendor-name {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .vendor-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .override-select {
+      min-height: 36px;
+      padding: 4px 8px;
+      font-size: 12px;
+      min-width: 175px;
+      background: var(--bg-input);
+    }
+
+    .empty-state {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* Reference Matrix Strip */
+    .ref-card {
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ref-card h2 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .ref-card p.ref-lead {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .ref-table {
+      min-width: 640px;
+    }
+
+    /* Modals — inactive MUST use display: none */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 6, 4, 0.72);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 780px;
+      max-height: calc(100dvh - 36px);
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-modal);
+      border: 1px solid var(--glass-border-light);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 28px 64px -18px rgba(0, 0, 0, 0.82), var(--specular-edge);
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--glass-border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .modal-head-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .modal-foot {
+      padding: 12px 20px;
+      border-top: 1px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .trace-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .trace-stat {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subcard);
+      border: 1px solid var(--glass-border);
+    }
+
+    .trace-stat-label {
+      font-size: 10.5px;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .trace-stat-val {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .trace-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .code-box {
+      margin: 0;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-base);
+      border: 1px solid var(--glass-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Advisory Attribution Footer */
+    .advisory-footer {
+      margin-top: 24px;
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .advisory-footer-meta {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .advisory-footer-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--emerald-bright);
+      margin-bottom: 4px;
+    }
+
+    .advisory-footer-kicker a {
+      color: inherit;
+      text-decoration: underline;
+      text-decoration-color: rgba(16, 185, 129, 0.45);
+      text-underline-offset: 2px;
+    }
+
+    .advisory-footer-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 68ch;
+    }
+
+    .advisory-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .advisory-footer-actions .btn {
+      min-height: 44px;
+      padding: 0 14px;
+      text-decoration: none;
+    }
+
+    .page-footer {
+      margin-top: 14px;
+      padding: 8px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-dim);
+    }
+
+    .page-footer a {
+      color: var(--text-muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Toast — display: none when inactive */
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: max(20px, calc(16px + env(safe-area-inset-bottom, 0px)));
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 120;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--emerald-deep);
+      color: #F4FBF7;
+      border: 1px solid rgba(110, 231, 183, 0.35);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      font-size: 13px;
+      font-weight: 600;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.is-visible {
+      display: block;
+    }
+
+    /* iOS / iPadOS auto-zoom guard: declared after all component input rules */
+    @media (max-width: 1024px) {
+      input, select, textarea,
+      .penalty-select,
+      .override-select {
+        font-size: 16px;
+      }
+    }
+
+    /* Print Brief */
+    @media print {
+      html, body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .safari-top-tint, .topbar, .screen-only, .modal-backdrop, .toast, .ingest-panel {
+        display: none !important;
+      }
+      #printBriefContainer {
+        display: block !important;
+        color: #111111 !important;
+        font-family: 'Inter', sans-serif;
+      }
+    }
+
+    #printBriefContainer {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="safari-top-tint" aria-hidden="true"></div>
+
+  <header class="topbar screen-only">
+    <div class="topbar-glass" aria-hidden="true"></div>
+    <div class="topbar-inner">
+      <a href="#top" class="brand" aria-label="1099-NEC 2026 Threshold & Payment-Rail Auditor">
+        <span class="brand-mark" aria-hidden="true">99</span>
+        <span class="brand-text">
+          <span class="brand-title">1099-NEC 2026 Auditor</span>
+          <span class="brand-role">Threshold &amp; Payment-Rail Diagnostics</span>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <button type="button" class="btn btn-sm" id="btnOpenByos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+          <span class="btn-label-desktop">BYOS W-9 Script</span>
+        </button>
+        <button type="button" class="btn btn-icon" id="btnTheme" title="Theme: System" aria-label="Switch color theme (System, Dark, Light)">
+          <span id="themeIcon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container screen-only">
+    <!-- Persistent Non-Tax / Non-Legal Disclaimer -->
+    <div class="disclaimer-strip" role="note">
+      <span><strong>Disclaimer:</strong> Readiness &amp; diagnostic tool only — not tax, legal, or accounting advice. Verify final filings and <strong>state-specific thresholds (many remain $600)</strong> with your CPA or IRS IRIS.</span>
+      <span>Sources: <a href="https://www.irs.gov/pub/irs-pdf/p1099.pdf" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">IRS 2026 Pub 1099</a> &middot; <a href="https://www.irs.gov/instructions/i1099mec" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;">12/2026 Instructions</a></span>
+    </div>
+
+    <!-- Hero -->
+    <section class="glass-card specular-card hero">
+      <div>
+        <div class="hero-badges">
+          <span class="pill">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Zero Uploads · TINs Stripped In-Memory · $0 Forever
+          </span>
+          <span class="pill pill-sample" id="sampleWatermark">SAMPLE DATA</span>
+        </div>
+        <h1 class="hero-title">1099-NEC 2026 Threshold <span class="hero-title-muted">&amp; Payment-Rail Auditor</span></h1>
+        <p class="hero-sub">Catch the new $2,000 OBBBA rules, unchanged $600/$10 traps, ambiguous third-party portals, and 24% backup-withholding gaps before Feb 1, 2027 — 100% browser-local.</p>
+        <div class="hero-ctas">
+          <button type="button" class="btn btn-primary" id="btnLoadSample">
+            <span>Load Sample 2026 Vendor Ledger</span>
+            <svg class="btn-icon-nudge" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button type="button" class="btn" id="btnToggleIngest">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload CSV / Paste Table</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="deadline-box" aria-label="2027 Filing Season Deadlines">
+        <div class="deadline-kicker">2027 Filing Season &middot; Tax Year 2026</div>
+        <div class="deadline-grid">
+          <div class="deadline-item">
+            <div class="deadline-label">1099-NEC (All Copies)</div>
+            <div class="deadline-val">Mon, Feb 1, 2027</div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-label">1099-MISC Box 8/10</div>
+            <div class="deadline-val">Feb 16, 2027</div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-label">MISC Paper / IRIS</div>
+            <div class="deadline-val">Mar 1 / Mar 31</div>
+          </div>
+          <div class="deadline-item">
+            <div class="deadline-label">E-File Mandate</div>
+            <div class="deadline-val">10+ Returns · IRIS</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ingestion Panel -->
+    <section class="glass-card ingest-panel" id="ingestPanel" aria-label="CSV Upload and Table Paste">
+      <div class="ingest-header">
+        <h2>Import Vendor Ledger (100% Local — Never Uploaded)</h2>
+        <button type="button" class="btn btn-sm" id="btnCloseIngest">Close</button>
+      </div>
+      <div class="ingest-grid">
+        <div class="dropzone" id="csvDropzone">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--emerald-bright);" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+          <div><strong>Drag &amp; drop CSV</strong> from QuickBooks Online, Xero, Wave, or Excel</div>
+          <div style="font-size:12px;color:var(--text-muted);">Raw SSN/EIN/TIN/account numbers are stripped immediately in memory.</div>
+          <input type="file" id="csvFileInput" accept=".csv,.tsv,.txt,text/csv" style="max-width:260px;min-height:40px;font-size:12px;">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;min-width:0;">
+          <label for="pasteInput" class="control-label">Or Paste Table / CSV Directly from Excel or Sheets</label>
+          <textarea id="pasteInput" class="paste-area" placeholder="vendor_name,payment_date,amount,payment_method,entity_type,payment_category,w9_on_file&#10;Acme Studio,2026-04-12,$1999.99,ACH,Individual,Services (NEC),Yes"></textarea>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+            <button type="button" class="btn btn-sm" id="btnClearPaste">Clear</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnParsePaste">Parse &amp; Map Columns</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mapper-wrap" id="mapperWrap">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong style="font-size:13px;">Adaptive Column Mapper</strong>
+          <span style="font-size:12px;color:var(--text-muted);" id="mapperSummary"></span>
+        </div>
+        <div class="mapper-grid" id="mapperGrid"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+          <button type="button" class="btn btn-primary btn-sm" id="btnApplyMapping">Run Deterministic Audit</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Global Controls Bar -->
+    <section class="glass-card controls-bar" aria-label="Audit Controls">
+      <div class="control-group">
+        <span class="control-label">Tax Year Rule Baseline</span>
+        <div class="segmented" role="group" aria-label="Tax Year Toggle">
+          <button type="button" id="btnYear2025" aria-pressed="false">2025 ($600)</button>
+          <button type="button" id="btnYear2026" aria-pressed="true">2026 ($2,000)</button>
+        </div>
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="w2CountInput">W-2s Filed (T.D. 9972)</label>
+        <input type="number" id="w2CountInput" min="0" max="100000" step="1" value="4">
+      </div>
+      <div class="control-group">
+        <label class="control-label" for="earlyWarnSlider">W-9 Early-Warning Chase Threshold</label>
+        <div class="range-row">
+          <input type="range" id="earlyWarnSlider" min="25" max="95" step="5" value="60">
+          <span class="range-readout" id="earlyWarnReadout">60% ($1,200)</span>
+        </div>
+      </div>
+      <div class="control-group">
+        <span class="control-label">Dataset</span>
+        <button type="button" class="btn btn-sm" id="btnResetSample">Reset Demo</button>
+      </div>
+    </section>
+
+    <!-- Alert Banners -->
+    <div class="alert-stack" aria-live="polite">
+      <div class="alert-banner alert-iris" id="irisAlertBanner" role="alert">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <div id="irisAlertText"></div>
+      </div>
+      <div class="alert-banner alert-pii" id="piiAlertBanner" role="status">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        <div id="piiAlertText"></div>
+      </div>
+      <div class="alert-banner alert-dup" id="dupAlertBanner" role="status">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <div id="dupAlertText"></div>
+      </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <section class="kpi-grid" aria-label="Audit Summary Metrics">
+      <div class="glass-card specular-card metric-card">
+        <div class="metric-label">Forms Required</div>
+        <div class="metric-value" id="kpiFormsRequired">0</div>
+        <div class="metric-sub" id="kpiFormsSplit">NEC: 0 &middot; MISC: 0</div>
+      </div>
+      <div class="glass-card specular-card metric-card">
+        <div class="metric-label">Dropped vs. Old $600 Rule</div>
+        <div class="metric-value is-emerald" id="kpiDroppedCount">0</div>
+        <div class="metric-sub" id="kpiDroppedSub">Toggle 2025 ↔ 2026 to compare</div>
+      </div>
+      <div class="glass-card specular-card metric-card">
+        <div class="metric-label">Missing W-9 / 24% Exposure</div>
+        <div class="metric-value is-rose" id="kpiBackupExposure">$0</div>
+        <div class="metric-sub" id="kpiBackupSub">0 reportable payees missing W-9</div>
+      </div>
+      <div class="glass-card specular-card metric-card">
+        <div class="metric-label">Potential Late-Filing Penalty</div>
+        <div class="metric-value is-amber" id="kpiPenaltyTotal">$0</div>
+        <select id="penaltyTierSelect" class="penalty-select" aria-label="Late filing penalty tier">
+          <option value="60">&le;30 days late ($60 / form)</option>
+          <option value="130">31d – Aug 1, 2027 ($130 / form)</option>
+          <option value="340">After Aug 1 / Unfiled ($340 / form)</option>
+          <option value="690">Intentional Disregard ($690 / form)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Vendor Audit Ledger -->
+    <section class="glass-card ledger-card" id="ledgerSection" aria-label="Vendor Audit Table">
+      <div class="ledger-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter Vendors">
+          <button type="button" class="tab-btn is-active" data-filter="all" role="tab" aria-selected="true">All <span class="tab-count" id="cntAll">0</span></button>
+          <button type="button" class="tab-btn" data-filter="reportable" role="tab" aria-selected="false">Reportable (Action) <span class="tab-count" id="cntReportable">0</span></button>
+          <button type="button" class="tab-btn" data-filter="traps" role="tab" aria-selected="false">Traps Caught <span class="tab-count" id="cntTraps">0</span></button>
+          <button type="button" class="tab-btn" data-filter="ambiguous" role="tab" aria-selected="false">Ambiguous Rails <span class="tab-count" id="cntAmbiguous">0</span></button>
+          <button type="button" class="tab-btn" data-filter="warning" role="tab" aria-selected="false">W-9 Early Warning <span class="tab-count" id="cntWarning">0</span></button>
+          <button type="button" class="tab-btn" data-filter="exempt" role="tab" aria-selected="false">Exempt / Dropped <span class="tab-count" id="cntExempt">0</span></button>
+        </div>
+        <div class="export-row">
+          <button type="button" class="btn btn-sm" id="btnExportW9">W-9 Chase List CSV</button>
+          <button type="button" class="btn btn-sm" id="btnOpenBrief">Accountant Brief</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btnExportFull">Full Audit CSV</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-input-wrap">
+          <input type="search" id="searchInput" placeholder="Search vendor, memo, form/box, or reason code..." aria-label="Search audit table">
+        </div>
+        <label class="toggle-mask" id="maskToggleLabel" style="display:none;">
+          <input type="checkbox" id="chkShowMaskedLast4">
+          <span>Show masked TIN last-4 (<code>***-**1234</code>)</span>
+        </label>
+        <span style="font-size:12px;color:var(--text-muted);">Click any row for the deterministic <strong>Audit Trace</strong></span>
+      </div>
+
+      <div class="table-wrap">
+        <table aria-label="1099-NEC and 1099-MISC Vendor Audit Results">
+          <thead>
+            <tr>
+              <th>Vendor / Entity</th>
+              <th>Category &amp; Form</th>
+              <th style="text-align:right;">Gross</th>
+              <th style="text-align:right;">Reportable Rail</th>
+              <th style="text-align:right;">1099-K Excl.</th>
+              <th>Rail Status / Override</th>
+              <th>W-9 / TIN</th>
+              <th>Audit Verdict</th>
+            </tr>
+          </thead>
+          <tbody id="auditTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Statutory Threshold Quick Reference -->
+    <section class="glass-card ref-card" aria-label="2025 vs 2026 IRS Threshold Reference">
+      <h2>2025 vs. 2026 Statutory Threshold Reference</h2>
+      <p class="ref-lead">Verified against IRS 2026 Publication 1099 and the 12/2026 Instructions for Forms 1099-MISC &amp; 1099-NEC. Starting tax year 2027, the $2,000 thresholds are indexed annually for inflation.</p>
+      <div class="table-wrap">
+        <table class="ref-table">
+          <thead>
+            <tr>
+              <th>Form &amp; Box / Payment Type</th>
+              <th style="text-align:right;">Tax Year 2025</th>
+              <th style="text-align:right;">Tax Year 2026</th>
+              <th>Corporate Exemption</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1099-NEC Box 1a</strong> — Nonemployee compensation</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes (C-Corp / S-Corp exempt)</td></tr>
+            <tr><td><strong>1099-NEC Box 1a</strong> — Attorney legal service fees</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td><strong>No</strong> (always reportable)</td></tr>
+            <tr><td><strong>1099-NEC Box 2 / MISC Box 7</strong> — Direct sales</td><td class="num">$5,000</td><td class="num"><strong>$5,000</strong> (unchanged)</td><td>Yes</td></tr>
+            <tr><td><strong>1099-MISC Box 1</strong> — Rents</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes (skip if corp / prop mgr)</td></tr>
+            <tr><td><strong>1099-MISC Box 2</strong> — Royalties</td><td class="num">$10</td><td class="num"><strong>$10</strong> (unchanged)</td><td>Yes</td></tr>
+            <tr><td><strong>1099-MISC Box 3</strong> — Other income / prizes</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes</td></tr>
+            <tr><td><strong>1099-NEC/MISC Box 4</strong> — Backup withholding (24%)</td><td class="num">$0.01+</td><td class="num"><strong>$0.01+</strong> (any amount)</td><td><strong>No</strong></td></tr>
+            <tr><td><strong>1099-MISC Box 6</strong> — Medical &amp; health care</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td><strong>No</strong> (always reportable)</td></tr>
+            <tr><td><strong>1099-MISC Box 10</strong> — Attorney gross proceeds</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (always reportable)</td></tr>
+            <tr><td><strong>1099-MISC Box 11</strong> — Fish cash for resale</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td>Yes</td></tr>
+            <tr><td><strong>1099-K</strong> — Cards / TPSO networks</td><td class="num">$20,000 &amp; 200 tx</td><td class="num"><strong>$20,000 &amp; 200 tx</strong></td><td>N/A (excluded from NEC)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Advisory Attribution Footer -->
+    <footer class="glass-card advisory-footer screen-only">
+      <div class="advisory-footer-meta">
+        <div class="advisory-footer-kicker">
+          Engineered by <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer">Harold Castro</a> &middot; Strategic Operations &amp; AI Systems Architect
+        </div>
+        <p class="advisory-footer-copy">
+          Deterministic, zero-upload compliance systems for U.S. SMB founders, agencies, and finance ops teams. Want a custom internal workflow or year-end AP control audit?
+        </p>
+      </div>
+      <div class="advisory-footer-actions">
+        <a href="https://haroldjpcastro.github.io/" target="_blank" rel="noopener noreferrer" class="btn">Portfolio</a>
+        <a href="https://www.linkedin.com/in/haroldjpcastro/" target="_blank" rel="noopener noreferrer" class="btn" aria-label="Harold Castro on LinkedIn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+        <button type="button" class="btn" id="btnFooterByos">BYOS W-9 Tracker</button>
+        <a href="https://calendar.app.google/KG8VgEm2BWaaafAU6" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <span>Book Ops Audit Review</span>
+          <svg class="btn-icon-nudge" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </footer>
+
+    <div class="page-footer">
+      <span>Readiness &amp; diagnostic tool only — not tax, legal, or accounting advice. Verify state thresholds with your CPA or IRS IRIS.</span>
+      <span><a href="https://haroldjpcastro.github.io/tools/1099-rail-auditor/" target="_blank" rel="noopener noreferrer">Guide &amp; Worked Example</a> &middot; <a href="https://github.com/haroldjpcastro/1099-rail-auditor" target="_blank" rel="noopener noreferrer">Source on GitHub</a></span>
+    </div>
+  </main>
+
+  <!-- Audit Trace Modal -->
+  <div class="modal-backdrop" id="traceModal" role="dialog" aria-modal="true" aria-labelledby="traceModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="traceModalTitle">Audit Trace</h3>
+          <div class="modal-head-sub" id="traceModalSub"></div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="traceModal">Close</button>
+      </div>
+      <div class="modal-body" id="traceModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary btn-sm" data-close-modal="traceModal">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Accountant Handoff Brief Modal -->
+  <div class="modal-backdrop" id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="briefModalTitle">Accountant Handoff Brief</h3>
+          <div class="modal-head-sub">Ready for CPA review, IRIS e-file prep, or PDF printing</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="briefModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <pre class="code-box" id="briefContent" style="white-space:pre-wrap;font-size:12px;"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-sm" id="btnCopyBrief">Copy Markdown</button>
+        <button type="button" class="btn btn-sm" id="btnDownloadBrief">Download .md</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnPrintBrief">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BYOS Google Drive W-9 Tracker Modal -->
+  <div class="modal-backdrop" id="byosModal" role="dialog" aria-modal="true" aria-labelledby="byosModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-head">
+        <div>
+          <h3 id="byosModalTitle">BYOS Google Drive W-9 Tracker (Optional GAS Snippet)</h3>
+          <div class="modal-head-sub">Run inside your own Google Drive ($0 storage) — never touches external servers</div>
+        </div>
+        <button type="button" class="btn btn-sm" data-close-modal="byosModal">Close</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0;font-size:13px;color:var(--text-muted);">
+          Paste this standalone script into <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" style="color:var(--emerald-bright);">script.google.com</a> under your own Google account and run <code>setupW9Tracker()</code>. It creates a private <strong>W-9 Vendor Vault</strong> Drive folder and a linked status log Sheet with folders for <em>Pending</em>, <em>Verified</em>, and <em>W-8BEN Foreign</em>.
+        </p>
+        <pre class="code-box" id="byosCodeBox"></pre>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-sm" id="btnCopyByos">Copy Snippet</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btnDownloadByos">Download .gs</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print-only Accountant Brief -->
+  <div id="printBriefContainer"></div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. THEME ENGINE (System -> Dark -> Light -> System)
+       * ===================================================================== */
+      const THEME_MODES = ['system', 'dark', 'light'];
+      const sysMedia = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+      let themeMode = 'system';
+      try {
+        const saved = localStorage.getItem('app_theme');
+        if (THEME_MODES.includes(saved)) themeMode = saved;
+      } catch (_) {}
+
+      const THEME_ICONS = {
+        system: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>',
+        dark: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        light: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>'
+      };
+
+      function applyTheme(mode) {
+        themeMode = mode;
+        const resolved = mode === 'system' ? (sysMedia && sysMedia.matches ? 'light' : 'dark') : mode;
+        document.documentElement.setAttribute('data-theme', resolved);
+        const bgHex = resolved === 'light' ? '#F3F7F5' : '#060A08';
+        document.documentElement.style.backgroundColor = bgHex;
+        const metaTheme = document.getElementById('metaThemeColor');
+        if (metaTheme) metaTheme.setAttribute('content', bgHex);
+        const iconEl = document.getElementById('themeIcon');
+        if (iconEl) iconEl.innerHTML = THEME_ICONS[mode] || THEME_ICONS.system;
+        const btnTheme = document.getElementById('btnTheme');
+        if (btnTheme) {
+          const label = 'Theme: ' + mode.charAt(0).toUpperCase() + mode.slice(1) + ' (tap to cycle)';
+          btnTheme.title = label;
+          btnTheme.setAttribute('aria-label', label);
+        }
+        try { localStorage.setItem('app_theme', mode); } catch (_) {}
+      }
+
+      if (sysMedia && sysMedia.addEventListener) {
+        sysMedia.addEventListener('change', function () {
+          if (themeMode === 'system') applyTheme('system');
+        });
+      }
+      applyTheme(themeMode);
+
+      document.getElementById('btnTheme').addEventListener('click', function () {
+        const nextIdx = (THEME_MODES.indexOf(themeMode) + 1) % THEME_MODES.length;
+        applyTheme(THEME_MODES[nextIdx]);
+        showToast('Theme: ' + THEME_MODES[nextIdx].toUpperCase());
+      });
+
+      /* Specular card pointer tracking */
+      document.addEventListener('pointermove', function (e) {
+        const card = e.target.closest ? e.target.closest('.specular-card') : null;
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      }, { passive: true });
+
+      /* =====================================================================
+       * 2. STATE & CONSTANTS
+       * ===================================================================== */
+      const DISCLAIMER_TEXT = 'Readiness & diagnostic tool only — not tax, legal, or accounting advice. Verify final filings and state-specific thresholds (many states remain $600) with your CPA or IRS IRIS.';
+
+      const BYOS_GAS_SNIPPET = [
+        '/**',
+        ' * BYOS W-9 Vendor Vault Tracker (Runs 100% inside YOUR Google Drive)',
+        ' * Paste into script.google.com and run setupW9Tracker() once.',
+        ' */',
+        'function setupW9Tracker() {',
+        '  var root = DriveApp.createFolder("1099_W9_Vendor_Vault_2026");',
+        '  root.createFolder("01_Pending_W9");',
+        '  root.createFolder("02_Verified_W9");',
+        '  root.createFolder("03_W8BEN_Foreign");',
+        '',
+        '  var ss = SpreadsheetApp.create("2026_1099_W9_Status_Log");',
+        '  var sheet = ss.getActiveSheet();',
+        '  sheet.setName("W9_Tracker");',
+        '  sheet.appendRow([',
+        '    "Vendor Name", "Entity Type", "Category / Box", "YTD Reportable Rail ($)",',
+        '    "W-9 Status", "TIN Verified (Y/N)", "Drive PDF Link", "Last Chased", "Notes"',
+        '  ]);',
+        '  sheet.setFrozenRows(1);',
+        '  sheet.getRange("A1:I1").setFontWeight("bold").setBackground("#064E3B").setFontColor("#FFFFFF");',
+        '',
+        '  var file = DriveApp.getFileById(ss.getId());',
+        '  file.moveTo(root);',
+        '  Logger.log("Created Folder: " + root.getUrl());',
+        '  Logger.log("Created Sheet: " + ss.getUrl());',
+        '}'
+      ].join('\n');
+
+      const SAMPLE_TRANSACTIONS = [
+        { vendor_name: 'PixelForge Design Studio', payment_date: '2026-03-14', amount: 1650.00, payment_method: 'ACH', memo: 'Brand refresh sprint', entity_type: 'Individual / Sole Prop', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Maya Lin Consulting', payment_date: '2026-05-08', amount: 1800.00, payment_method: 'ACH', memo: 'Ops advisory Q2 retainer', entity_type: 'Single-Member LLC', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Maya Lin Consulting', payment_date: '2026-08-19', amount: 950.00, payment_method: 'Amex', memo: 'Workshop travel & sprint', entity_type: 'Single-Member LLC', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Carlos Vega Operations LLC', payment_date: '2026-06-02', amount: 4200.00, payment_method: 'Zelle', memo: 'Warehouse launch support', entity_type: 'Single-Member LLC', payment_category: 'Services (NEC)', w9_on_file: false, tin_present: false, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Horton & Pike Legal PC', payment_date: '2026-07-11', amount: 1450.00, payment_method: 'Check', memo: 'Settlement gross proceeds payout', entity_type: 'C-Corp', payment_category: 'Attorney Gross Proceeds (MISC-10)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Apex Legal Counsel Inc.', payment_date: '2026-09-22', amount: 3500.00, payment_method: 'ACH', memo: 'Contract review & legal counsel', entity_type: 'S-Corp', payment_category: 'Attorney Fees (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Northwind Audio Assets', payment_date: '2026-04-04', amount: 42.00, payment_method: 'Direct Deposit', memo: 'Podcast intro royalty licensing', entity_type: 'Individual / Sole Prop', payment_category: 'Royalties (MISC-2)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Jordan Reyes Coaching', payment_date: '2026-10-15', amount: 1350.00, payment_method: 'Zelle', memo: 'Executive leadership coaching', entity_type: 'Individual / Sole Prop', payment_category: 'Services (NEC)', w9_on_file: false, tin_present: false, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Summit Law Portal', payment_date: '2026-11-03', amount: 2400.00, payment_method: '', memo: 'Summit Law Portal payment #4421', entity_type: 'Partnership', payment_category: 'Attorney Fees (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'BrightPath SaaS Corp', payment_date: '2026-02-20', amount: 12000.00, payment_method: 'ACH', memo: 'Annual software services', entity_type: 'C-Corp', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Apex Freight & Boxes', payment_date: '2026-05-29', amount: 8400.00, payment_method: 'Check', memo: 'Corrugated cartons & LTL freight', entity_type: 'Partnership', payment_category: 'Goods / Merchandise / Freight', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Elena Morales Media', payment_date: '2026-08-01', amount: 5500.00, payment_method: 'Stripe Credit Card', memo: 'Paid video production invoice', entity_type: 'Single-Member LLC', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Oakwood Office Suites', payment_date: '2026-01-05', amount: 2200.00, payment_method: 'ACH', memo: 'Studio lease direct to owner', entity_type: 'Partnership', payment_category: 'Rent (MISC-1)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Studio North Design', payment_date: '2026-09-10', amount: 480.00, payment_method: 'Check', memo: 'Ad creative; 24% backup tax withheld', entity_type: 'Individual / Sole Prop', payment_category: 'Services (NEC)', w9_on_file: false, tin_present: false, masked_last4: '', tax_withheld: 115.20 },
+        { vendor_name: 'Andes Dev Contractors SAS', payment_date: '2026-10-02', amount: 9000.00, payment_method: 'Wire', memo: 'Offshore QA engineering (Colombia)', entity_type: 'Foreign / W-8BEN', payment_category: 'Services (NEC)', w9_on_file: false, tin_present: false, masked_last4: '', tax_withheld: 0 }
+      ];
+
+      const state = {
+        taxYear: 2026,
+        w2Count: 4,
+        earlyWarnPct: 60,
+        penaltyTier: 60,
+        activeFilter: 'all',
+        searchQuery: '',
+        isSample: false,
+        showMaskedLast4: false,
+        rawTransactions: [],
+        railOverrides: {}, // key: vendorKey -> 'ambiguous' | 'reportable' | 'excluded'
+        auditResults: [],
+        duplicateWarnings: [],
+        piiStrippedInfo: { columns: [], count: 0, hasMasked: false },
+        parsedImport: { headers: [], rows: [] }
+      };
+
+      /* =====================================================================
+       * 3. REGEX CLASSIFIERS, PARSING & SECURITY HELPERS
+       * ===================================================================== */
+      const REGEX_EXCLUDED_RAIL = /\b(visa|mastercard|amex|american express|discover|credit card|cc|debit card|stripe|square|paypal g&s|goods\s*&\s*services|tpso?|shopify payments)\b/i;
+      const REGEX_REPORTABLE_RAIL = /\b(ach|check|cheque|ck|cash|wire|zelle|direct deposit|eft|bank transfer|bill\.com ach|money order|paypal f&f|friends\s*&\s*family)\b/i;
+      const REGEX_AMBIGUOUS_RAIL = /\b(paypal|venmo|lawpay|portal|online pay|payment app|cash app)\b/i;
+      const REGEX_PII_HEADER = /(tin|ein|ssn|tax[_\s-]*id|taxpayer|account[_\s-]*(num|no|#)?|acct[_\s-]*(num|no|#)?|routing)/i;
+
+      function neutralizeCsvCell(value) {
+        const str = value === null || value === undefined ? '' : String(value);
+        const safe = /^[=+\-@\t\r]/.test(str) ? "'" + str : str;
+        return '"' + safe.replace(/"/g, '""') + '"';
+      }
+
+      function parseCurrency(raw) {
+        if (typeof raw === 'number') return isFinite(raw) ? raw : 0;
+        if (!raw) return 0;
+        let s = String(raw).trim();
+        let negative = false;
+        if (/^\(.*\)$/.test(s)) {
+          negative = true;
+          s = s.slice(1, -1);
+        }
+        s = s.replace(/[$,\s]/g, '');
+        if (s.startsWith('-')) {
+          negative = true;
+          s = s.slice(1);
+        }
+        const n = parseFloat(s);
+        if (!isFinite(n)) return 0;
+        return negative ? -Math.abs(n) : n;
+      }
+
+      function fmtMoney(num) {
+        const val = Number(num) || 0;
+        const abs = Math.abs(val);
+        const formatted = abs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return (val < 0 ? '-' : '') + '$' + formatted;
+      }
+
+      function fmtMoneyShort(num) {
+        const val = Number(num) || 0;
+        const isWhole = Math.abs(val - Math.round(val)) < 0.005;
+        return (val < 0 ? '-' : '') + '$' + Math.abs(val).toLocaleString('en-US', {
+          minimumFractionDigits: isWhole ? 0 : 2,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function round2(n) {
+        return Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+      }
+
+      function normalizeVendorKey(name) {
+        return String(name || '')
+          .toLowerCase()
+          .replace(/[^\w\s]/g, ' ')
+          .replace(/\b(llc|inc|incorporated|corp|corporation|pc|pllc|ltd|limited|lp|llp|sas|co|company|the)\b/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim() || 'unnamed vendor';
+      }
+
+      function normalizeBool(val) {
+        const s = String(val || '').trim().toLowerCase();
+        if (!s) return false;
+        if (['y', 'yes', 'true', '1', 'on file', 'received', 'verified', 'complete'].includes(s)) return true;
+        return false;
+      }
+
+      function classifyPaymentRail(method, memo) {
+        const combined = (String(method || '') + ' ' + String(memo || '')).trim();
+        if (!combined) {
+          return { rail: 'ambiguous', rule: 'Blank payment method & memo — review required' };
+        }
+        // Check explicit exclusions (1099-K / card / TPSO) first
+        const exMatch = combined.match(REGEX_EXCLUDED_RAIL);
+        if (exMatch) {
+          return { rail: 'excluded', rule: 'Matched 1099-K/Card regex: "' + exMatch[0] + '"' };
+        }
+        const repMatch = combined.match(REGEX_REPORTABLE_RAIL);
+        if (repMatch) {
+          return { rail: 'reportable', rule: 'Matched Reportable rail regex: "' + repMatch[0] + '"' };
+        }
+        const ambMatch = combined.match(REGEX_AMBIGUOUS_RAIL);
+        if (ambMatch) {
+          return { rail: 'ambiguous', rule: 'Matched Ambiguous portal/app regex: "' + ambMatch[0] + '" (verify rail)' };
+        }
+        return { rail: 'ambiguous', rule: 'No recognized rail keyword in "' + combined.slice(0, 40) + '"' };
+      }
+
+      function detectEntityType(raw) {
+        const s = String(raw || '').toLowerCase();
+        if (!s) return 'Unknown';
+        if (/foreign|w-?8|non-?us|international|sas\b|gmbh\b/.test(s)) return 'Foreign / W-8BEN';
+        if (/c[\s-]*corp/.test(s)) return 'C-Corp';
+        if (/s[\s-]*corp/.test(s)) return 'S-Corp';
+        if (/non[\s-]*profit|501\(?c\)?/.test(s)) return 'Nonprofit';
+        if (/partner/.test(s)) return 'Partnership';
+        if (/single[\s-]*member|smllc/.test(s)) return 'Single-Member LLC';
+        if (/sole|indiv/.test(s)) return 'Individual / Sole Prop';
+        if (/\bcorp\b|\binc\b/.test(s)) return 'C-Corp';
+        if (/\bllc\b/.test(s)) return 'Single-Member LLC';
+        return String(raw).trim();
+      }
+
+      function isCorporateEntity(entityType) {
+        return entityType === 'C-Corp' || entityType === 'S-Corp' || entityType === 'Nonprofit';
+      }
+
+      function detectCategory(raw) {
+        const s = String(raw || '').toLowerCase();
+        if (!s) return 'Services (NEC)';
+        if (/gross proceeds|settlement|misc[\s-]*10|box\s*10/.test(s)) return 'Attorney Gross Proceeds (MISC-10)';
+        if (/attorney|legal|law/.test(s)) return 'Attorney Fees (NEC)';
+        if (/royalt|misc[\s-]*2/.test(s)) return 'Royalties (MISC-2)';
+        if (/medical|health|misc[\s-]*6/.test(s)) return 'Medical (MISC-6)';
+        if (/direct sale|resale|box\s*2\/7|misc[\s-]*7/.test(s)) return 'Direct Sales (Box 2/7)';
+        if (/fish|misc[\s-]*11/.test(s)) return 'Fish Cash Resale (MISC-11)';
+        if (/rent|lease|misc[\s-]*1/.test(s)) return 'Rent (MISC-1)';
+        if (/goods|merch|freight|shipping|inventory|supply|product/.test(s)) return 'Goods / Merchandise / Freight';
+        if (/other|prize|award|misc[\s-]*3/.test(s)) return 'Other Income (MISC-3)';
+        return 'Services (NEC)';
+      }
+
+      /* RFC-4180 CSV / TSV parser (zero external dependencies) */
+      function parseDelimited(text) {
+        const src = String(text || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+        const firstLine = src.split('\n')[0] || '';
+        const tabs = (firstLine.match(/\t/g) || []).length;
+        const commas = (firstLine.match(/,/g) || []).length;
+        const delim = tabs > commas ? '\t' : ',';
+
+        const rows = [];
+        let row = [];
+        let field = '';
+        let inQuotes = false;
+        for (let i = 0; i < src.length; i++) {
+          const ch = src[i];
+          const next = src[i + 1];
+          if (inQuotes) {
+            if (ch === '"' && next === '"') {
+              field += '"';
+              i++;
+            } else if (ch === '"') {
+              inQuotes = false;
+            } else {
+              field += ch;
+            }
+          } else {
+            if (ch === '"') {
+              inQuotes = true;
+            } else if (ch === delim) {
+              row.push(field);
+              field = '';
+            } else if (ch === '\n') {
+              row.push(field);
+              if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row);
+              row = [];
+              field = '';
+            } else {
+              field += ch;
+            }
+          }
+        }
+        row.push(field);
+        if (row.some(function (c) { return c.trim() !== ''; })) rows.push(row);
+        if (rows.length < 2) return { headers: rows[0] || [], rows: [] };
+        return {
+          headers: rows[0].map(function (h) { return h.trim(); }),
+          rows: rows.slice(1)
+        };
+      }
+
+      function stripTinValue(raw) {
+        const digits = String(raw || '').replace(/\D/g, '');
+        if (!digits) return { present: false, last4: '' };
+        return {
+          present: true,
+          last4: digits.length >= 4 ? '***-**' + digits.slice(-4) : '****'
+        };
+      }
+
+      /* =====================================================================
+       * 4. DETERMINISTIC AUDIT ENGINE
+       * ===================================================================== */
+      function getRuleSpec(category, taxYear) {
+        const base = taxYear === 2025 ? 600 : 2000;
+        switch (category) {
+          case 'Attorney Gross Proceeds (MISC-10)':
+            return { form: '1099-MISC', box: 'Box 10', threshold: 600, corpExempt: false, unchangedTrap: true, reasonCode: 'MISC10_ATTORNEY_600' };
+          case 'Attorney Fees (NEC)':
+            return { form: '1099-NEC', box: 'Box 1a', threshold: base, corpExempt: false, unchangedTrap: false, reasonCode: 'NEC1A_ATTORNEY_NOCORP' };
+          case 'Medical (MISC-6)':
+            return { form: '1099-MISC', box: 'Box 6', threshold: base, corpExempt: false, unchangedTrap: false, reasonCode: 'MISC6_MEDICAL_NOCORP' };
+          case 'Royalties (MISC-2)':
+            return { form: '1099-MISC', box: 'Box 2', threshold: 10, corpExempt: true, unchangedTrap: true, reasonCode: 'MISC2_ROYALTY_10' };
+          case 'Direct Sales (Box 2/7)':
+            return { form: '1099-NEC/MISC', box: 'Box 2/7', threshold: 5000, corpExempt: true, unchangedTrap: true, reasonCode: 'DIRECT_SALES_5000' };
+          case 'Fish Cash Resale (MISC-11)':
+            return { form: '1099-MISC', box: 'Box 11', threshold: 600, corpExempt: true, unchangedTrap: true, reasonCode: 'MISC11_FISH_600' };
+          case 'Rent (MISC-1)':
+            return { form: '1099-MISC', box: 'Box 1', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'MISC1_RENT' };
+          case 'Other Income (MISC-3)':
+            return { form: '1099-MISC', box: 'Box 3', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'MISC3_OTHER' };
+          case 'Goods / Merchandise / Freight':
+            return { form: 'EXEMPT', box: 'Goods', threshold: Infinity, corpExempt: true, unchangedTrap: false, reasonCode: 'EXEMPT_GOODS' };
+          default:
+            return { form: '1099-NEC', box: 'Box 1a', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'NEC1A_SERVICES' };
+        }
+      }
+
+      function evaluateVendor(group, taxYear, earlyWarnPct) {
+        const override = state.railOverrides[group.key] || null;
+        let reportableTotal = 0;
+        let excludedTotal = 0;
+        let ambiguousTotal = 0;
+        let grossTotal = 0;
+        let taxWithheldTotal = 0;
+        const txDetails = [];
+
+        group.txs.forEach(function (tx) {
+          const amt = Number(tx.amount) || 0;
+          grossTotal += amt;
+          taxWithheldTotal += Number(tx.tax_withheld) || 0;
+
+          const autoRail = classifyPaymentRail(tx.payment_method, tx.memo);
+          let effectiveRail = autoRail.rail;
+          let overrideNote = '';
+          if (autoRail.rail === 'ambiguous' && override && override !== 'ambiguous') {
+            effectiveRail = override;
+            overrideNote = 'Manual override → ' + (override === 'reportable' ? 'Reportable Rail' : '1099-K Excluded');
+          }
+
+          if (effectiveRail === 'reportable') reportableTotal += amt;
+          else if (effectiveRail === 'excluded') excludedTotal += amt;
+          else ambiguousTotal += amt;
+
+          txDetails.push({
+            date: tx.payment_date || '—',
+            amount: round2(amt),
+            method: tx.payment_method || '(blank)',
+            memo: tx.memo || '—',
+            autoRail: autoRail.rail,
+            effectiveRail: effectiveRail,
+            rule: overrideNote ? autoRail.rule + ' · ' + overrideNote : autoRail.rule
+          });
+        });
+
+        reportableTotal = round2(reportableTotal);
+        excludedTotal = round2(excludedTotal);
+        ambiguousTotal = round2(ambiguousTotal);
+        grossTotal = round2(grossTotal);
+        taxWithheldTotal = round2(taxWithheldTotal);
+
+        const entityType = group.entity_type || 'Unknown';
+        const isCorp = isCorporateEntity(entityType);
+        const category = group.payment_category || 'Services (NEC)';
+        const spec = getRuleSpec(category, taxYear);
+        const spec2025 = getRuleSpec(category, 2025);
+        const hasW9OrTin = group.w9_on_file || group.tin_present;
+        const earlyThreshold = isFinite(spec.threshold) ? round2(spec.threshold * (earlyWarnPct / 100)) : Infinity;
+
+        const trace = [];
+        trace.push('Step 1 (Rail Separation): Gross ' + fmtMoney(grossTotal) + ' = Reportable ' + fmtMoney(reportableTotal) + ' + 1099-K Excluded ' + fmtMoney(excludedTotal) + ' + Ambiguous ' + fmtMoney(ambiguousTotal) + '.');
+        if (reportableTotal < 0 || grossTotal < 0) {
+          trace.push('Refund Check: Net negative balance detected after crediting refunds within the same payment rail.');
+        }
+
+        const hasAmbiguous = ambiguousTotal !== 0;
+        let status = 'exempt'; // 'reportable' | 'ambiguous' | 'warning' | 'exempt'
+        let badgeTone = 'green'; // 'rose' | 'amber' | 'green' | 'muted'
+        let verdict = 'Exempt';
+        let formOut = '—';
+        let reasonCode = spec.reasonCode;
+        let isTrap = false;
+        let droppedVs600 = false;
+        let backupExposure = 0;
+
+        // Decision Tree (Steps 2–7)
+        if (taxWithheldTotal > 0) {
+          status = 'reportable';
+          badgeTone = 'rose';
+          formOut = spec.form === 'EXEMPT' ? '1099-NEC Box 4' : spec.form + ' (' + spec.box + ' / Box 4)';
+          verdict = 'REPORTABLE (Backup Tax Withheld)';
+          reasonCode = 'BACKUP_WITHHOLDING_ANY_DOLLAR';
+          isTrap = true;
+          trace.push('Step 2 (Backup Withholding): ' + fmtMoney(taxWithheldTotal) + ' withheld (> $0.00). ALWAYS reportable regardless of threshold or corporate status.');
+        } else if (entityType === 'Foreign / W-8BEN') {
+          status = 'warning';
+          badgeTone = 'amber';
+          formOut = 'Form W-8BEN / W-8BEN-E';
+          verdict = 'VERIFY W-8BEN (Foreign)';
+          reasonCode = 'FOREIGN_W8BEN_REVIEW';
+          trace.push('Step 3 (Foreign Payee): Classified as Foreign / W-8BEN. Verify W-8BEN / W-8BEN-E (not Form 1099-NEC) for foreign-performed work.');
+        } else if (category === 'Goods / Merchandise / Freight') {
+          status = 'exempt';
+          badgeTone = 'green';
+          formOut = 'Exempt';
+          verdict = 'Exempt (Goods / Freight)';
+          reasonCode = 'EXEMPT_GOODS_FREIGHT';
+          trace.push('Step 4 (Goods Exemption): Merchandise, inventory, and freight payments are generally exempt from 1099-NEC/MISC.');
+        } else {
+          trace.push('Step 5 (Category Rule): ' + category + ' → ' + spec.form + ' ' + spec.box + ' | Active TY' + taxYear + ' threshold: ' + fmtMoneyShort(spec.threshold) + ' | Corporate exemption: ' + (spec.corpExempt ? 'Yes' : 'NO') + '.');
+
+          if (isCorp && spec.corpExempt) {
+            status = 'exempt';
+            badgeTone = 'green';
+            formOut = 'Exempt';
+            verdict = 'Exempt (Corporate)';
+            reasonCode = 'EXEMPT_CORPORATE';
+            trace.push('Corporate Check: ' + entityType + ' is exempt for ' + category + '.');
+          } else if (hasAmbiguous && reportableTotal < spec.threshold) {
+            status = 'ambiguous';
+            badgeTone = 'amber';
+            formOut = spec.form + ' ' + spec.box + '?';
+            verdict = 'Review Rail (Ambiguous)';
+            reasonCode = 'AMBIGUOUS_RAIL_REVIEW';
+            trace.push('Rail Review: ' + fmtMoney(ambiguousTotal) + ' sits on an ambiguous portal/app rail (e.g., LawPay, PayPal, Venmo, or blank). Use the override dropdown to confirm.');
+          } else if (reportableTotal >= spec.threshold) {
+            status = 'reportable';
+            badgeTone = 'rose';
+            formOut = spec.form + ' ' + spec.box;
+            verdict = 'REPORTABLE (' + formOut + ')';
+            if (isCorp && !spec.corpExempt) {
+              isTrap = true;
+              trace.push('Corporate Override TRAP: ' + entityType + ' is NOT exempt for ' + category + '. Must issue ' + formOut + '.');
+            } else if (spec.unchangedTrap && taxYear === 2026 && reportableTotal < 2000) {
+              isTrap = true;
+              trace.push('Unchanged Exception TRAP: Even though 2026 NEC moved to $2,000, ' + category + ' stayed at ' + fmtMoneyShort(spec.threshold) + '.');
+            } else {
+              trace.push('Threshold Met: Reportable rail ' + fmtMoney(reportableTotal) + ' ≥ ' + fmtMoneyShort(spec.threshold) + '.');
+            }
+            if (!hasW9OrTin) {
+              backupExposure = round2(reportableTotal * 0.24);
+              trace.push('Step 7 (24% Backup Withholding Exposure): Missing W-9/TIN → ' + fmtMoney(reportableTotal) + ' × 24% = ' + fmtMoney(backupExposure) + '.');
+            }
+          } else {
+            // Did it drop vs 2025 $600 rule?
+            if (taxYear === 2026 && reportableTotal >= spec2025.threshold && spec.threshold > spec2025.threshold) {
+              droppedVs600 = true;
+              trace.push('2026 OBBBA Relief: Reportable rail ' + fmtMoney(reportableTotal) + ' is below $2,000 (would have been reportable in 2025 at $600).');
+            }
+            if (reportableTotal >= earlyThreshold && !hasW9OrTin) {
+              status = 'warning';
+              badgeTone = 'amber';
+              formOut = spec.form + ' Watch';
+              verdict = 'W-9 Early Warning (' + earlyWarnPct + '%)';
+              reasonCode = 'W9_EARLY_WARNING';
+              trace.push('Step 6 (Early Warning): ' + fmtMoney(reportableTotal) + ' ≥ ' + earlyWarnPct + '% of threshold (' + fmtMoney(earlyThreshold) + ') and W-9/TIN is missing. Collect W-9 before next payment.');
+            } else if (excludedTotal > 0 && reportableTotal < spec.threshold) {
+              status = 'exempt';
+              badgeTone = 'green';
+              formOut = '1099-K / Below';
+              verdict = droppedVs600 ? 'Dropped vs. $600 Rule' : 'Exempt (1099-K Rail / Below)';
+              reasonCode = droppedVs600 ? 'DROPPED_OBBBA_2026' : 'EXCLUDED_1099K_RAIL';
+              trace.push('Rail Split Result: Gross was ' + fmtMoney(grossTotal) + ', but after excluding ' + fmtMoney(excludedTotal) + ' paid via 1099-K card/TPSO rails, reportable rail is only ' + fmtMoney(reportableTotal) + '.');
+            } else if (droppedVs600) {
+              status = 'exempt';
+              badgeTone = 'green';
+              formOut = 'Dropped (<$2k)';
+              verdict = 'Dropped vs. $600 Rule';
+              reasonCode = 'DROPPED_OBBBA_2026';
+            } else {
+              status = 'exempt';
+              badgeTone = 'green';
+              formOut = 'Below Threshold';
+              verdict = 'Exempt (Below Threshold)';
+              reasonCode = 'BELOW_THRESHOLD';
+              trace.push('Below Threshold: Reportable rail ' + fmtMoney(reportableTotal) + ' < ' + fmtMoneyShort(spec.threshold) + '.');
+            }
+          }
+        }
+
+        // Also surface trap flag on Reportable missing W-9 above threshold
+        if (status === 'reportable' && !hasW9OrTin && backupExposure > 0) {
+          isTrap = true;
+        }
+
+        return {
+          key: group.key,
+          vendor_name: group.vendor_name,
+          entity_type: entityType,
+          payment_category: category,
+          w9_on_file: group.w9_on_file,
+          tin_present: group.tin_present,
+          masked_last4: group.masked_last4,
+          tax_withheld: taxWithheldTotal,
+          grossTotal: grossTotal,
+          reportableTotal: reportableTotal,
+          excludedTotal: excludedTotal,
+          ambiguousTotal: ambiguousTotal,
+          hasAmbiguous: hasAmbiguous,
+          manualOverride: override || 'ambiguous',
+          formOut: formOut,
+          formType: spec.form,
+          status: status,
+          badgeTone: badgeTone,
+          verdict: verdict,
+          reasonCode: reasonCode,
+          isTrap: isTrap,
+          droppedVs600: droppedVs600,
+          backupExposure: backupExposure,
+          threshold: spec.threshold,
+          trace: trace,
+          txDetails: txDetails
+        };
+      }
+
+      function runAudit() {
+        const grouped = new Map();
+        state.rawTransactions.forEach(function (tx) {
+          const rawName = String(tx.vendor_name || 'Unnamed Vendor').trim();
+          const key = normalizeVendorKey(rawName);
+          if (!grouped.has(key)) {
+            grouped.set(key, {
+              key: key,
+              vendor_name: rawName,
+              rawNames: new Set([rawName]),
+              entity_type: detectEntityType(tx.entity_type),
+              payment_category: detectCategory(tx.payment_category),
+              w9_on_file: !!tx.w9_on_file,
+              tin_present: !!tx.tin_present,
+              masked_last4: tx.masked_last4 || '',
+              txs: []
+            });
+          }
+          const g = grouped.get(key);
+          g.rawNames.add(rawName);
+          g.txs.push(tx);
+          if (tx.w9_on_file) g.w9_on_file = true;
+          if (tx.tin_present) g.tin_present = true;
+          if (tx.masked_last4 && !g.masked_last4) g.masked_last4 = tx.masked_last4;
+          if (g.entity_type === 'Unknown' && tx.entity_type) g.entity_type = detectEntityType(tx.entity_type);
+        });
+
+        // Fuzzy duplicate warnings
+        const dupWarnings = [];
+        const groupsArr = Array.from(grouped.values());
+        groupsArr.forEach(function (g) {
+          if (g.rawNames.size > 1) {
+            dupWarnings.push('Merged spelling variations: ' + Array.from(g.rawNames).join(' / '));
+          }
+        });
+        for (let i = 0; i < groupsArr.length; i++) {
+          for (let j = i + 1; j < groupsArr.length; j++) {
+            const a = groupsArr[i].key;
+            const b = groupsArr[j].key;
+            if (a.length >= 5 && b.length >= 5 && (a.includes(b) || b.includes(a))) {
+              dupWarnings.push('Possible duplicate payee: "' + groupsArr[i].vendor_name + '" & "' + groupsArr[j].vendor_name + '"');
+            }
+          }
+        }
+        state.duplicateWarnings = dupWarnings;
+
+        state.auditResults = groupsArr.map(function (g) {
+          return evaluateVendor(g, state.taxYear, state.earlyWarnPct);
+        });
+
+        renderAll();
+      }
+
+      /* =====================================================================
+       * 5. RENDERING (Safe DOM / textContent only — zero CSV innerHTML)
+       * ===================================================================== */
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined && text !== null) node.textContent = String(text);
+        return node;
+      }
+
+      function renderAll() {
+        const results = state.auditResults;
+        const baseThresh = state.taxYear === 2025 ? 600 : 2000;
+        const warnDollar = Math.round(baseThresh * (state.earlyWarnPct / 100));
+        document.getElementById('earlyWarnReadout').textContent = state.earlyWarnPct + '% (' + fmtMoneyShort(warnDollar) + ')';
+
+        const sampleBadge = document.getElementById('sampleWatermark');
+        sampleBadge.classList.toggle('is-visible', state.isSample);
+
+        // Compute KPIs
+        const reportable = results.filter(function (r) { return r.status === 'reportable'; });
+        const necCount = reportable.filter(function (r) { return r.formType.includes('1099-NEC'); }).length;
+        const miscCount = reportable.filter(function (r) { return r.formType.includes('1099-MISC') && !r.formType.includes('1099-NEC'); }).length;
+        const totalForms = reportable.length;
+        const aggregateReturns = (parseInt(state.w2Count, 10) || 0) + totalForms;
+
+        const droppedCount = results.filter(function (r) { return r.droppedVs600; }).length;
+        const missingW9Reportable = reportable.filter(function (r) { return !r.w9_on_file && !r.tin_present; });
+        const totalBackupExposure = round2(reportable.reduce(function (s, r) { return s + r.backupExposure; }, 0));
+        const penaltyTotal = totalForms * state.penaltyTier;
+
+        document.getElementById('kpiFormsRequired').textContent = String(totalForms);
+        document.getElementById('kpiFormsSplit').textContent = 'NEC: ' + necCount + ' · MISC: ' + miscCount + ' · Total agg. w/ W-2s: ' + aggregateReturns;
+
+        document.getElementById('kpiDroppedCount').textContent = String(droppedCount);
+        document.getElementById('kpiDroppedSub').textContent = state.taxYear === 2026
+          ? 'Vendors ≥$600 & <$2,000 saved by OBBBA'
+          : 'Switch to 2026 ($2,000) to see drop-off';
+
+        document.getElementById('kpiBackupExposure').textContent = fmtMoneyShort(totalBackupExposure);
+        document.getElementById('kpiBackupSub').textContent = missingW9Reportable.length + ' reportable payee(s) missing W-9/TIN';
+
+        document.getElementById('kpiPenaltyTotal').textContent = fmtMoneyShort(penaltyTotal);
+
+        // Alerts
+        const irisBanner = document.getElementById('irisAlertBanner');
+        const irisText = document.getElementById('irisAlertText');
+        if (aggregateReturns >= 10) {
+          irisBanner.classList.add('is-visible');
+          irisText.textContent = 'Mandatory E-File Alert (T.D. 9972): ' + state.w2Count + ' W-2s + ' + totalForms + ' reportable 1099s = ' + aggregateReturns + ' aggregate returns (≥ 10). You must e-file via IRS IRIS — the legacy FIRE system is retired. 1099-NEC deadline: Mon, Feb 1, 2027.';
+        } else {
+          irisBanner.classList.remove('is-visible');
+        }
+
+        const piiBanner = document.getElementById('piiAlertBanner');
+        const piiText = document.getElementById('piiAlertText');
+        const maskToggle = document.getElementById('maskToggleLabel');
+        if (state.piiStrippedInfo.count > 0) {
+          piiBanner.classList.add('is-visible');
+          piiText.textContent = 'Privacy Shield Active: Stripped raw values from ' + state.piiStrippedInfo.columns.join(', ') + ' (' + state.piiStrippedInfo.count + ' rows) immediately in memory. Only boolean tin_present flags remain; zero digits were stored or transmitted.';
+          maskToggle.style.display = state.piiStrippedInfo.hasMasked ? 'inline-flex' : 'none';
+        } else {
+          piiBanner.classList.remove('is-visible');
+          maskToggle.style.display = 'none';
+        }
+
+        const dupBanner = document.getElementById('dupAlertBanner');
+        const dupText = document.getElementById('dupAlertText');
+        if (state.duplicateWarnings.length > 0) {
+          dupBanner.classList.add('is-visible');
+          dupText.textContent = 'Vendor Name Check: ' + state.duplicateWarnings.slice(0, 3).join(' · ') + (state.duplicateWarnings.length > 3 ? ' (+' + (state.duplicateWarnings.length - 3) + ' more)' : '');
+        } else {
+          dupBanner.classList.remove('is-visible');
+        }
+
+        // Counts
+        const cntTraps = results.filter(function (r) { return r.isTrap; }).length;
+        const cntAmbiguous = results.filter(function (r) { return r.hasAmbiguous; }).length;
+        const cntWarning = results.filter(function (r) { return r.status === 'warning'; }).length;
+        const cntExempt = results.filter(function (r) { return r.status === 'exempt'; }).length;
+
+        document.getElementById('cntAll').textContent = String(results.length);
+        document.getElementById('cntReportable').textContent = String(reportable.length);
+        document.getElementById('cntTraps').textContent = String(cntTraps);
+        document.getElementById('cntAmbiguous').textContent = String(cntAmbiguous);
+        document.getElementById('cntWarning').textContent = String(cntWarning);
+        document.getElementById('cntExempt').textContent = String(cntExempt);
+
+        // Filter & Search
+        const q = state.searchQuery.trim().toLowerCase();
+        const filtered = results.filter(function (r) {
+          if (state.activeFilter === 'reportable' && r.status !== 'reportable') return false;
+          if (state.activeFilter === 'traps' && !r.isTrap) return false;
+          if (state.activeFilter === 'ambiguous' && !r.hasAmbiguous) return false;
+          if (state.activeFilter === 'warning' && r.status !== 'warning') return false;
+          if (state.activeFilter === 'exempt' && r.status !== 'exempt') return false;
+          if (q) {
+            const hay = (r.vendor_name + ' ' + r.entity_type + ' ' + r.payment_category + ' ' + r.formOut + ' ' + r.verdict + ' ' + r.reasonCode).toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const tbody = document.getElementById('auditTableBody');
+        tbody.innerHTML = '';
+
+        if (filtered.length === 0) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 8;
+          td.className = 'empty-state';
+          td.textContent = results.length === 0
+            ? 'No vendor data loaded yet. Click "Load Sample 2026 Vendor Ledger" or upload a CSV to start.'
+            : 'No vendors match the current filter or search query.';
+          tr.appendChild(td);
+          tbody.appendChild(tr);
+          return;
+        }
+
+        filtered.forEach(function (r) {
+          const tr = document.createElement('tr');
+          tr.addEventListener('click', function (e) {
+            if (e.target && e.target.tagName === 'SELECT') return;
+            openTraceModal(r);
+          });
+
+          // 1. Vendor / Entity
+          const tdVendor = document.createElement('td');
+          tdVendor.appendChild(el('div', 'vendor-name', r.vendor_name));
+          tdVendor.appendChild(el('div', 'vendor-meta', r.entity_type + ' · ' + r.txDetails.length + ' tx'));
+          tr.appendChild(tdVendor);
+
+          // 2. Category & Form
+          const tdCat = document.createElement('td');
+          tdCat.appendChild(el('div', '', r.payment_category));
+          tdCat.appendChild(el('div', 'vendor-meta', 'Rule: ' + r.reasonCode));
+          tr.appendChild(tdCat);
+
+          // 3. Gross
+          tr.appendChild(el('td', 'num', fmtMoney(r.grossTotal)));
+          // 4. Reportable Rail
+          tr.appendChild(el('td', 'num', fmtMoney(r.reportableTotal)));
+          // 5. 1099-K Excluded
+          tr.appendChild(el('td', 'num', fmtMoney(r.excludedTotal)));
+
+          // 6. Rail Status / Override
+          const tdRail = document.createElement('td');
+          if (r.hasAmbiguous) {
+            const sel = document.createElement('select');
+            sel.className = 'override-select';
+            sel.setAttribute('aria-label', 'Override payment rail for ' + r.vendor_name);
+            [
+              ['ambiguous', 'Needs Review (' + fmtMoneyShort(r.ambiguousTotal) + ')'],
+              ['reportable', 'Treat as Reportable (ACH/Ck)'],
+              ['excluded', 'Exclude as 1099-K (Card/TPSO)']
+            ].forEach(function (opt) {
+              const o = document.createElement('option');
+              o.value = opt[0];
+              o.textContent = opt[1];
+              if (r.manualOverride === opt[0]) o.selected = true;
+              sel.appendChild(o);
+            });
+            sel.addEventListener('change', function (e) {
+              e.stopPropagation();
+              state.railOverrides[r.key] = e.target.value;
+              runAudit();
+            });
+            tdRail.appendChild(sel);
+          } else if (r.excludedTotal > 0 && r.reportableTotal > 0) {
+            tdRail.appendChild(el('span', 'pill pill-muted', 'Split Rail'));
+          } else if (r.excludedTotal > 0) {
+            tdRail.appendChild(el('span', 'pill pill-green', '1099-K Excluded'));
+          } else {
+            tdRail.appendChild(el('span', 'pill pill-muted', 'Reportable Rail'));
+          }
+          tr.appendChild(tdRail);
+
+          // 7. W-9 / TIN
+          const tdW9 = document.createElement('td');
+          const hasDoc = r.w9_on_file || r.tin_present;
+          const w9Text = hasDoc
+            ? (state.showMaskedLast4 && r.masked_last4 ? 'On File ' + r.masked_last4 : 'On File')
+            : (r.backupExposure > 0 ? 'MISSING · ' + fmtMoneyShort(r.backupExposure) + ' risk' : 'Missing');
+          tdW9.appendChild(el('span', 'pill ' + (hasDoc ? 'pill-green' : (r.backupExposure > 0 ? 'pill-rose' : 'pill-amber')), w9Text));
+          tr.appendChild(tdW9);
+
+          // 8. Audit Verdict
+          const tdVerdict = document.createElement('td');
+          const toneClass = r.badgeTone === 'rose' ? 'pill-rose' : (r.badgeTone === 'amber' ? 'pill-amber' : 'pill-green');
+          tdVerdict.appendChild(el('span', 'pill ' + toneClass, r.verdict));
+          tr.appendChild(tdVerdict);
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      /* =====================================================================
+       * 6. MODALS (Audit Trace, Accountant Brief, BYOS GAS)
+       * ===================================================================== */
+      function openModal(id) {
+        document.getElementById(id).classList.add('is-open');
+      }
+
+      function closeModal(id) {
+        document.getElementById(id).classList.remove('is-open');
+      }
+
+      document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          closeModal(btn.getAttribute('data-close-modal'));
+        });
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(function (bd) {
+        bd.addEventListener('click', function (e) {
+          if (e.target === bd) bd.classList.remove('is-open');
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.is-open').forEach(function (bd) {
+            bd.classList.remove('is-open');
+          });
+        }
+      });
+
+      function openTraceModal(r) {
+        document.getElementById('traceModalTitle').textContent = r.vendor_name;
+        document.getElementById('traceModalSub').textContent = r.entity_type + ' · ' + r.payment_category + ' · Tax Year ' + state.taxYear + ' Rule Engine';
+        const body = document.getElementById('traceModalBody');
+        body.innerHTML = '';
+
+        const stats = el('div', 'trace-grid');
+        [
+          ['Verdict', r.verdict],
+          ['Gross Total', fmtMoney(r.grossTotal)],
+          ['Reportable Rail', fmtMoney(r.reportableTotal)],
+          ['1099-K Excluded', fmtMoney(r.excludedTotal)],
+          ['Backup Risk (24%)', fmtMoney(r.backupExposure)],
+          ['Tax Withheld', fmtMoney(r.tax_withheld)]
+        ].forEach(function (pair) {
+          const box = el('div', 'trace-stat');
+          box.appendChild(el('div', 'trace-stat-label', pair[0]));
+          box.appendChild(el('div', 'trace-stat-val', pair[1]));
+          stats.appendChild(box);
+        });
+        body.appendChild(stats);
+
+        const stepHead = el('div', 'control-label', 'Deterministic Decision Trace');
+        body.appendChild(stepHead);
+        const ol = el('ol', 'trace-steps');
+        r.trace.forEach(function (t) {
+          ol.appendChild(el('li', '', t));
+        });
+        body.appendChild(ol);
+
+        const txHead = el('div', 'control-label', 'Underlying Transactions & Rail Regex');
+        body.appendChild(txHead);
+        const wrap = el('div', 'table-wrap');
+        const tbl = document.createElement('table');
+        tbl.style.minWidth = '560px';
+        const thead = document.createElement('thead');
+        const htr = document.createElement('tr');
+        ['Date', 'Amount', 'Method', 'Memo', 'Matched Rule'].forEach(function (h) {
+          htr.appendChild(el('th', '', h));
+        });
+        thead.appendChild(htr);
+        tbl.appendChild(thead);
+        const tb = document.createElement('tbody');
+        r.txDetails.forEach(function (tx) {
+          const tr = document.createElement('tr');
+          tr.style.cursor = 'default';
+          tr.appendChild(el('td', '', tx.date));
+          tr.appendChild(el('td', 'num', fmtMoney(tx.amount)));
+          tr.appendChild(el('td', '', tx.method));
+          tr.appendChild(el('td', '', tx.memo));
+          tr.appendChild(el('td', '', tx.rule));
+          tb.appendChild(tr);
+        });
+        tbl.appendChild(tb);
+        wrap.appendChild(tbl);
+        body.appendChild(wrap);
+
+        openModal('traceModal');
+      }
+
+      function buildBriefMarkdown() {
+        const r = state.auditResults;
+        const reportable = r.filter(function (x) { return x.status === 'reportable'; });
+        const ambiguous = r.filter(function (x) { return x.hasAmbiguous; });
+        const chase = r.filter(function (x) { return (!x.w9_on_file && !x.tin_present) && (x.status === 'reportable' || x.status === 'warning'); });
+        const dropped = r.filter(function (x) { return x.droppedVs600; });
+        const totalForms = reportable.length;
+        const agg = (parseInt(state.w2Count, 10) || 0) + totalForms;
+        const totalExposure = round2(reportable.reduce(function (s, x) { return s + x.backupExposure; }, 0));
+
+        const lines = [
+          '# 1099-NEC / 1099-MISC Accountant Handoff Brief',
+          '',
+          '- **Tax Year Baseline:** ' + state.taxYear + (state.taxYear === 2026 ? ' ($2,000 OBBBA general threshold)' : ' ($600 legacy threshold)'),
+          '- **Dataset Mode:** ' + (state.isSample ? 'SAMPLE DATA (Demo Ledger)' : 'User-Imported Ledger (Browser-Local)'),
+          '- **Total Reportable 1099 Forms:** ' + totalForms,
+          '- **Aggregate Returns (W-2s + 1099s):** ' + agg + (agg >= 10 ? ' — **MANDATORY IRS IRIS E-FILE (FIRE retired)**' : ' (below 10-return mandatory threshold)'),
+          '- **Dropped vs. Old $600 Rule:** ' + dropped.length + ' vendor(s)',
+          '- **24% Backup-Withholding Exposure:** ' + fmtMoney(totalExposure),
+          '- **Estimated Late-Filing Penalty (at $' + state.penaltyTier + '/form):** ' + fmtMoney(totalForms * state.penaltyTier),
+          '',
+          '## Key Filing Deadlines (2027 Season for TY2026)',
+          '- **Form 1099-NEC (Recipient, Paper & E-File):** Monday, February 1, 2027',
+          '- **Form 1099-MISC Recipient Copy:** Feb 1, 2027 (Feb 16, 2027 if Box 8 or Box 10 is used)',
+          '- **Form 1099-MISC IRS Filing:** Mar 1, 2027 (paper) / Mar 31, 2027 (IRIS electronic)',
+          '',
+          '## Reportable Vendors (' + reportable.length + ')'
+        ];
+        reportable.forEach(function (x) {
+          lines.push('- **' + x.vendor_name + '** | ' + x.formOut + ' | Reportable Rail: ' + fmtMoney(x.reportableTotal) + ' | W-9: ' + ((x.w9_on_file || x.tin_present) ? 'On File' : 'MISSING (24% risk: ' + fmtMoney(x.backupExposure) + ')') + ' | `' + x.reasonCode + '`');
+        });
+        lines.push('', '## W-9 / W-8BEN Chase List (' + chase.length + ')');
+        chase.forEach(function (x) {
+          lines.push('- **' + x.vendor_name + '** (' + x.entity_type + ') — ' + x.verdict + ' — Reportable Rail: ' + fmtMoney(x.reportableTotal));
+        });
+        if (ambiguous.length > 0) {
+          lines.push('', '## Ambiguous Payment Rails Requiring Human Confirmation (' + ambiguous.length + ')');
+          ambiguous.forEach(function (x) {
+            lines.push('- **' + x.vendor_name + '** — Ambiguous amount: ' + fmtMoney(x.ambiguousTotal) + ' (Override: ' + x.manualOverride + ')');
+          });
+        }
+        lines.push(
+          '',
+          '## Important State-Threshold Reminder & Disclaimer',
+          '- **State Check Required:** Many U.S. states have **not** automatically conformed to the federal $2,000 threshold and may still require filing at **$600**. Confirm state-specific rules before skipping any dropped vendor.',
+          '- *' + DISCLAIMER_TEXT + '*'
+        );
+        return lines.join('\n');
+      }
+
+      /* =====================================================================
+       * 7. EXPORTS (Formula-Neutralized CSV & Markdown Brief)
+       * ===================================================================== */
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+
+      document.getElementById('btnExportW9').addEventListener('click', function () {
+        const rows = state.auditResults.filter(function (r) {
+          return (!r.w9_on_file && !r.tin_present) && (r.status === 'reportable' || r.status === 'warning' || r.hasAmbiguous);
+        });
+        const header = ['Vendor Name', 'Entity Type', 'Category', 'Reportable Rail', 'Status', '24% Backup Exposure', 'Reason Code', 'Disclaimer'];
+        const lines = [header.map(neutralizeCsvCell).join(',')];
+        rows.forEach(function (r) {
+          lines.push([r.vendor_name, r.entity_type, r.payment_category, r.reportableTotal.toFixed(2), r.verdict, r.backupExposure.toFixed(2), r.reasonCode, DISCLAIMER_TEXT].map(neutralizeCsvCell).join(','));
+        });
+        downloadFile(lines.join('\r\n'), 'w9-chase-list-' + state.taxYear + '.csv', 'text/csv;charset=utf-8;');
+        showToast('Exported W-9 Chase List CSV (' + rows.length + ' vendors)');
+      });
+
+      document.getElementById('btnExportFull').addEventListener('click', function () {
+        const header = ['Vendor Name', 'Entity Type', 'Category', 'Gross Total', 'Reportable Rail', '1099-K Excluded', 'Ambiguous Rail', 'Tax Withheld', 'W-9 / TIN On File', 'Form / Box', 'Verdict', '24% Backup Exposure', 'Reason Code', 'Disclaimer'];
+        const lines = [header.map(neutralizeCsvCell).join(',')];
+        state.auditResults.forEach(function (r) {
+          lines.push([
+            r.vendor_name, r.entity_type, r.payment_category,
+            r.grossTotal.toFixed(2), r.reportableTotal.toFixed(2), r.excludedTotal.toFixed(2),
+            r.ambiguousTotal.toFixed(2), r.tax_withheld.toFixed(2),
+            (r.w9_on_file || r.tin_present) ? 'Yes' : 'No',
+            r.formOut, r.verdict, r.backupExposure.toFixed(2), r.reasonCode, DISCLAIMER_TEXT
+          ].map(neutralizeCsvCell).join(','));
+        });
+        downloadFile(lines.join('\r\n'), '1099-rail-audit-' + state.taxYear + '.csv', 'text/csv;charset=utf-8;');
+        showToast('Exported Full Audit CSV (' + state.auditResults.length + ' vendors)');
+      });
+
+      document.getElementById('btnOpenBrief').addEventListener('click', function () {
+        const md = buildBriefMarkdown();
+        document.getElementById('briefContent').textContent = md;
+        const printBox = document.getElementById('printBriefContainer');
+        printBox.innerHTML = '';
+        const pre = document.createElement('pre');
+        pre.style.whiteSpace = 'pre-wrap';
+        pre.style.fontFamily = 'inherit';
+        pre.style.fontSize = '12px';
+        pre.textContent = md;
+        printBox.appendChild(pre);
+        openModal('briefModal');
+      });
+
+      document.getElementById('btnCopyBrief').addEventListener('click', function () {
+        const md = buildBriefMarkdown();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(md).then(function () {
+            showToast('Copied Accountant Brief Markdown');
+          }).catch(function () { showToast('Copy blocked — use Download .md'); });
+        } else {
+          showToast('Use Download .md on this browser');
+        }
+      });
+
+      document.getElementById('btnDownloadBrief').addEventListener('click', function () {
+        downloadFile(buildBriefMarkdown(), '1099-accountant-brief-' + state.taxYear + '.md', 'text/markdown;charset=utf-8;');
+        showToast('Downloaded Accountant Brief (.md)');
+      });
+
+      document.getElementById('btnPrintBrief').addEventListener('click', function () {
+        window.print();
+      });
+
+      /* BYOS Modal */
+      document.getElementById('byosCodeBox').textContent = BYOS_GAS_SNIPPET;
+      document.getElementById('btnOpenByos').addEventListener('click', function () { openModal('byosModal'); });
+      document.getElementById('btnFooterByos').addEventListener('click', function () { openModal('byosModal'); });
+      document.getElementById('btnCopyByos').addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(BYOS_GAS_SNIPPET).then(function () {
+            showToast('Copied BYOS W-9 Tracker GAS snippet');
+          }).catch(function () { showToast('Copy blocked — use Download .gs'); });
+        } else {
+          showToast('Use Download .gs on this browser');
+        }
+      });
+      document.getElementById('btnDownloadByos').addEventListener('click', function () {
+        downloadFile(BYOS_GAS_SNIPPET, 'BYOS_W9_Tracker.gs', 'text/plain;charset=utf-8;');
+        showToast('Downloaded BYOS_W9_Tracker.gs');
+      });
+
+      /* =====================================================================
+       * 8. ADAPTIVE COLUMN MAPPER & PII STRIPPING INGESTION
+       * ===================================================================== */
+      const TARGET_FIELDS = [
+        { key: 'vendor_name', label: 'vendor_name (req)', match: /^(vendor|payee|name|contractor|supplier|recipient)/i },
+        { key: 'payment_date', label: 'payment_date', match: /(date|paid on|tx date)/i },
+        { key: 'amount', label: 'amount (req)', match: /(amount|total|paid|debit|payment amount|gross)/i },
+        { key: 'payment_method', label: 'payment_method', match: /(method|rail|payment type|via|channel|source)/i },
+        { key: 'memo', label: 'memo / description', match: /(memo|desc|note|reference|detail)/i },
+        { key: 'entity_type', label: 'entity_type', match: /(entity|tax class|corp|type|structure)/i },
+        { key: 'payment_category', label: 'payment_category', match: /(category|box|account|form|class|purpose)/i },
+        { key: 'w9_on_file', label: 'w9_on_file', match: /(w-?9|w9 status|form w9)/i },
+        { key: 'tin_present', label: 'tin / ein / ssn (stripped)', match: /(tin|ein|ssn|tax[_\s-]*id|taxpayer)/i },
+        { key: 'tax_withheld', label: 'tax_withheld', match: /(withheld|withholding|backup)/i }
+      ];
+
+      function prepareImport(text) {
+        const parsed = parseDelimited(text);
+        if (parsed.headers.length === 0 || parsed.rows.length === 0) {
+          showToast('Need a header row + at least 1 data row');
+          return;
+        }
+        state.parsedImport = parsed;
+        const mapperGrid = document.getElementById('mapperGrid');
+        mapperGrid.innerHTML = '';
+
+        TARGET_FIELDS.forEach(function (field) {
+          const wrap = el('div', 'mapper-field');
+          const lbl = el('label', '', field.label);
+          lbl.setAttribute('for', 'map_' + field.key);
+          const sel = document.createElement('select');
+          sel.id = 'map_' + field.key;
+          const noneOpt = document.createElement('option');
+          noneOpt.value = '-1';
+          noneOpt.textContent = '— Not mapped —';
+          sel.appendChild(noneOpt);
+
+          let matchedIdx = -1;
+          parsed.headers.forEach(function (h, idx) {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = h || ('Column ' + (idx + 1));
+            if (matchedIdx === -1 && field.match.test(h)) matchedIdx = idx;
+            sel.appendChild(opt);
+          });
+          if (matchedIdx !== -1) sel.value = String(matchedIdx);
+          wrap.appendChild(lbl);
+          wrap.appendChild(sel);
+          mapperGrid.appendChild(wrap);
+        });
+
+        const piiCols = parsed.headers.filter(function (h) { return REGEX_PII_HEADER.test(h); });
+        document.getElementById('mapperSummary').textContent =
+          parsed.rows.length + ' row(s) parsed locally' + (piiCols.length ? ' · PII columns auto-flagged for stripping: ' + piiCols.join(', ') : '');
+        document.getElementById('mapperWrap').classList.add('is-visible');
+      }
+
+      document.getElementById('btnApplyMapping').addEventListener('click', function () {
+        const { headers, rows } = state.parsedImport;
+        const idxMap = {};
+        TARGET_FIELDS.forEach(function (f) {
+          const sel = document.getElementById('map_' + f.key);
+          idxMap[f.key] = sel ? parseInt(sel.value, 10) : -1;
+        });
+
+        if (idxMap.vendor_name < 0 || idxMap.amount < 0) {
+          showToast('Map both vendor_name and amount to continue');
+          return;
+        }
+
+        // Detect all PII columns (mapped or unmapped) and strip immediately
+        const piiIndices = [];
+        const piiNames = [];
+        headers.forEach(function (h, idx) {
+          if (REGEX_PII_HEADER.test(h)) {
+            piiIndices.push(idx);
+            piiNames.push(h);
+          }
+        });
+
+        let strippedCount = 0;
+        let hasMasked = false;
+        const txs = rows.map(function (cols) {
+          let tinPresent = false;
+          let maskedLast4 = '';
+
+          if (idxMap.tin_present >= 0) {
+            const rawTin = cols[idxMap.tin_present] || '';
+            const res = stripTinValue(rawTin);
+            if (res.present) {
+              tinPresent = true;
+              maskedLast4 = res.last4;
+              hasMasked = true;
+            }
+          }
+          piiIndices.forEach(function (pi) {
+            if (cols[pi] && String(cols[pi]).trim()) {
+              strippedCount++;
+              // overwrite immediately in parsed array so raw digits are discarded
+              cols[pi] = '';
+            }
+          });
+
+          return {
+            vendor_name: String(cols[idxMap.vendor_name] || '').trim(),
+            payment_date: idxMap.payment_date >= 0 ? String(cols[idxMap.payment_date] || '').trim() : '',
+            amount: parseCurrency(cols[idxMap.amount]),
+            payment_method: idxMap.payment_method >= 0 ? String(cols[idxMap.payment_method] || '').trim() : '',
+            memo: idxMap.memo >= 0 ? String(cols[idxMap.memo] || '').trim() : '',
+            entity_type: idxMap.entity_type >= 0 ? String(cols[idxMap.entity_type] || '').trim() : '',
+            payment_category: idxMap.payment_category >= 0 ? String(cols[idxMap.payment_category] || '').trim() : '',
+            w9_on_file: idxMap.w9_on_file >= 0 ? normalizeBool(cols[idxMap.w9_on_file]) : false,
+            tin_present: tinPresent,
+            masked_last4: maskedLast4,
+            tax_withheld: idxMap.tax_withheld >= 0 ? Math.abs(parseCurrency(cols[idxMap.tax_withheld])) : 0
+          };
+        }).filter(function (t) { return t.vendor_name !== ''; });
+
+        state.isSample = false;
+        state.railOverrides = {};
+        state.rawTransactions = txs;
+        state.piiStrippedInfo = { columns: piiNames, count: strippedCount, hasMasked: hasMasked };
+        state.activeFilter = 'all';
+        syncFilterTabs();
+        document.getElementById('ingestPanel').classList.remove('is-open');
+        runAudit();
+        showToast('Audited ' + txs.length + ' rows locally' + (strippedCount ? ' · PII stripped' : ''));
+      });
+
+      /* File upload & drag/drop */
+      const csvFileInput = document.getElementById('csvFileInput');
+      csvFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) { prepareImport(ev.target.result); };
+        reader.readAsText(file);
+      });
+
+      const dropzone = document.getElementById('csvDropzone');
+      ['dragenter', 'dragover'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach(function (evt) {
+        dropzone.addEventListener(evt, function (e) {
+          e.preventDefault();
+          dropzone.classList.remove('is-dragover');
+        });
+      });
+      dropzone.addEventListener('drop', function (e) {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) { prepareImport(ev.target.result); };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('btnParsePaste').addEventListener('click', function () {
+        prepareImport(document.getElementById('pasteInput').value);
+      });
+      document.getElementById('btnClearPaste').addEventListener('click', function () {
+        document.getElementById('pasteInput').value = '';
+        document.getElementById('mapperWrap').classList.remove('is-visible');
+      });
+
+      /* =====================================================================
+       * 9. CONTROL WIRING
+       * ===================================================================== */
+      function syncFilterTabs() {
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const active = btn.getAttribute('data-filter') === state.activeFilter;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.activeFilter = btn.getAttribute('data-filter');
+          syncFilterTabs();
+          renderAll();
+        });
+      });
+
+      function setTaxYear(yr) {
+        state.taxYear = yr;
+        document.getElementById('btnYear2025').setAttribute('aria-pressed', yr === 2025 ? 'true' : 'false');
+        document.getElementById('btnYear2026').setAttribute('aria-pressed', yr === 2026 ? 'true' : 'false');
+        runAudit();
+      }
+
+      document.getElementById('btnYear2025').addEventListener('click', function () { setTaxYear(2025); });
+      document.getElementById('btnYear2026').addEventListener('click', function () { setTaxYear(2026); });
+
+      document.getElementById('w2CountInput').addEventListener('input', function (e) {
+        const v = parseInt(e.target.value, 10);
+        state.w2Count = isFinite(v) && v >= 0 ? v : 0;
+        renderAll();
+      });
+
+      document.getElementById('earlyWarnSlider').addEventListener('input', function (e) {
+        state.earlyWarnPct = parseInt(e.target.value, 10) || 60;
+        runAudit();
+      });
+
+      document.getElementById('penaltyTierSelect').addEventListener('change', function (e) {
+        state.penaltyTier = parseInt(e.target.value, 10) || 60;
+        renderAll();
+      });
+
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        state.searchQuery = e.target.value || '';
+        renderAll();
+      });
+
+      document.getElementById('chkShowMaskedLast4').addEventListener('change', function (e) {
+        state.showMaskedLast4 = !!e.target.checked;
+        renderAll();
+      });
+
+      document.getElementById('btnToggleIngest').addEventListener('click', function () {
+        document.getElementById('ingestPanel').classList.toggle('is-open');
+      });
+      document.getElementById('btnCloseIngest').addEventListener('click', function () {
+        document.getElementById('ingestPanel').classList.remove('is-open');
+      });
+
+      function loadSampleDataset() {
+        state.isSample = true;
+        state.railOverrides = {};
+        state.piiStrippedInfo = { columns: [], count: 0, hasMasked: false };
+        state.rawTransactions = SAMPLE_TRANSACTIONS.map(function (t) { return Object.assign({}, t); });
+        state.activeFilter = 'all';
+        syncFilterTabs();
+        runAudit();
+      }
+
+      document.getElementById('btnLoadSample').addEventListener('click', function () {
+        loadSampleDataset();
+        document.getElementById('ledgerSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast('Loaded 14-vendor 2026 sample ledger');
+      });
+
+      document.getElementById('btnResetSample').addEventListener('click', function () {
+        loadSampleDataset();
+        setTaxYear(2026);
+        showToast('Sample ledger reset');
+      });
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('is-visible');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { t.classList.remove('is-visible'); }, 2800);
+      }
+
+      /* Load sample dataset on initial paint so first impression is instant */
+      loadSampleDataset();
+    })();
+  </script>
+</body>
+</html>
