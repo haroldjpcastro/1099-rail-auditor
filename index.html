@@ -1675,7 +1675,7 @@
             <tr><td><strong>1099-NEC/MISC Box 4</strong> — Backup withholding (24%)</td><td class="num">$0.01+</td><td class="num"><strong>$0.01+</strong> (any amount)</td><td><strong>No</strong></td></tr>
             <tr><td><strong>1099-MISC Box 6</strong> — Medical &amp; health care</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td><strong>No</strong> (always reportable)</td></tr>
             <tr><td><strong>1099-MISC Box 10</strong> — Attorney gross proceeds</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (always reportable)</td></tr>
-            <tr><td><strong>1099-MISC Box 11</strong> — Fish cash for resale</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (corporations reportable)</td></tr>
+            <tr><td><strong>1099-MISC Box 11</strong> — Fish purchases (cash only, not ACH)</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (corporations reportable)</td></tr>
             <tr><td><strong>1099-K</strong> — TPSOs &amp; payment cards</td><td class="num">TPSO: $20k &amp; &gt;200 tx<br>Cards: no min</td><td class="num"><strong>TPSO: $20k &amp; &gt;200 tx</strong><br>Cards: no min</td><td>N/A (excluded from NEC/MISC)</td></tr>
           </tbody>
         </table>
@@ -1918,6 +1918,7 @@
       const REGEX_EXCLUDED_MEMO = /\b(visa|mastercard|amex|american express|discover|credit card|debit card|stripe|square|paypal g&s|goods\s*&\s*services|tpso?|shopify payments)\b/i;
       const REGEX_REPORTABLE_RAIL = /\b(ach|check|cheque|ck|cash|wire|zelle|direct deposit|eft|bank transfer|bill\.com ach|money order|paypal f&f|friends\s*&\s*family)\b/i;
       const REGEX_AMBIGUOUS_RAIL = /\b(paypal|venmo|lawpay|portal|online pay|payment app|cash app)\b/i;
+      const REGEX_CASH_ONLY = /\b(cash|currency|coin)\b/i;
       const REGEX_MEMO_NEGATION = /\b(not|no|non)\s+(paid\s+)?(by|via|on|with)?\s*(credit\s*card|debit\s*card|card|1099-?k|paypal|stripe|square|ach|check|wire|zelle)\b/i;
       // Narrow PII header matcher: NEVER flags standalone GL "Account" (e.g. Rent / Legal Fees)
       const REGEX_PII_HEADER = /(^|[\s_-])(tin|ein|ssn|tax[_\s-]*id|taxpayer([_\s-]*id)?|bank[_\s-]*(acct|account)|account[_\s-]*(num|number|no|#)|acct[_\s-]*(num|number|no|#)|routing([_\s-]*(num|number|no|#))?)($|[\s_-])/i;
@@ -2206,6 +2207,17 @@
           const autoRail = classifyPaymentRail(tx.payment_method, tx.memo);
           let effectiveRail = autoRail.rail;
           let overrideNote = '';
+
+          // Box 11 (Fish Cash Resale) counts qualifying CASH purchases only (not ACH/check/wire)
+          if (group.payment_category === 'Fish Cash Resale (MISC-11)' && effectiveRail === 'reportable') {
+            const mStr = String(tx.payment_method || '').trim();
+            const isCash = mStr ? REGEX_CASH_ONLY.test(mStr) : REGEX_CASH_ONLY.test(String(tx.memo || ''));
+            if (!isCash && !(override === 'reportable')) {
+              effectiveRail = 'excluded';
+              overrideNote = 'Excluded from Box 11 (qualifying cash purchases only)';
+            }
+          }
+
           if (autoRail.rail === 'ambiguous' && override && override !== 'ambiguous') {
             effectiveRail = override;
             overrideNote = 'Manual override → ' + (override === 'reportable' ? 'Reportable Rail' : '1099-K Excluded');
@@ -2413,6 +2425,16 @@
         let excludedOutOfYearCount = 0;
         const excludedYearsSet = new Set();
 
+        // First pass: resolve each vendor's known entity type so blank rows inherit C-Corp/S-Corp cleanly
+        const vendorEntity = new Map();
+        state.rawTransactions.forEach(function (tx) {
+          const vKey = normalizeVendorKey(String(tx.vendor_name || 'Unnamed Vendor').trim());
+          const et = detectEntityType(tx.entity_type);
+          if (!vendorEntity.has(vKey) || (vendorEntity.get(vKey) === 'Unknown' && et !== 'Unknown')) {
+            vendorEntity.set(vKey, et);
+          }
+        });
+
         state.rawTransactions.forEach(function (tx) {
           // For imported data, filter out payments belonging to other tax years
           if (!state.isSample) {
@@ -2428,7 +2450,11 @@
           const vendorKey = normalizeVendorKey(rawName);
           const category = detectCategory(tx.payment_category);
           const spec = getRuleSpec(category, state.taxYear);
-          const groupKey = vendorKey + '::' + spec.form + '::' + spec.box;
+          const resolvedEntity = detectEntityType(tx.entity_type) !== 'Unknown'
+            ? detectEntityType(tx.entity_type)
+            : (vendorEntity.get(vendorKey) || 'Unknown');
+          const eligibilityBucket = (isCorporateEntity(resolvedEntity) && spec.corpExempt) ? 'CORP_EXEMPT' : 'ELIGIBLE';
+          const groupKey = vendorKey + '::' + spec.form + '::' + spec.box + '::' + eligibilityBucket;
 
           if (!vendorMap.has(vendorKey)) {
             vendorMap.set(vendorKey, { key: vendorKey, vendor_name: rawName, rawNames: new Set([rawName]) });
@@ -2441,7 +2467,7 @@
               key: groupKey,
               vendorKey: vendorKey,
               vendor_name: rawName,
-              entity_type: detectEntityType(tx.entity_type),
+              entity_type: resolvedEntity,
               payment_category: category,
               w9_on_file: !!tx.w9_on_file,
               tin_present: !!tx.tin_present,
@@ -2454,7 +2480,7 @@
           if (tx.w9_on_file) g.w9_on_file = true;
           if (tx.tin_present) g.tin_present = true;
           if (tx.masked_last4 && !g.masked_last4) g.masked_last4 = tx.masked_last4;
-          if (g.entity_type === 'Unknown' && tx.entity_type) g.entity_type = detectEntityType(tx.entity_type);
+          if (g.entity_type === 'Unknown' && resolvedEntity !== 'Unknown') g.entity_type = resolvedEntity;
         });
 
         state.yearFilterInfo = {
