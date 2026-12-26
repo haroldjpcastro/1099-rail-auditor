@@ -2197,6 +2197,7 @@
         let ambiguousTotal = 0;
         let grossTotal = 0;
         let taxWithheldTotal = 0;
+        let hasNonCashBox11 = false;
         const txDetails = [];
 
         group.txs.forEach(function (tx) {
@@ -2214,6 +2215,7 @@
             const isCash = mStr ? REGEX_CASH_ONLY.test(mStr) : REGEX_CASH_ONLY.test(String(tx.memo || ''));
             if (!isCash && !(override === 'reportable')) {
               effectiveRail = 'excluded';
+              hasNonCashBox11 = true;
               overrideNote = 'Excluded from Box 11 (qualifying cash purchases only)';
             }
           }
@@ -2357,6 +2359,13 @@
               verdict = 'W-9 Early Warning (' + earlyWarnPct + '%)';
               reasonCode = 'W9_EARLY_WARNING';
               trace.push('Early Warning: ' + fmtMoney(reportableTotal) + ' ≥ ' + earlyWarnPct + '% of threshold (' + fmtMoney(earlyThreshold) + ') and W-9/TIN is missing. Collect W-9 before next payment.');
+            } else if (category === 'Fish Cash Resale (MISC-11)' && hasNonCashBox11) {
+              status = 'exempt';
+              badgeTone = 'green';
+              formOut = 'Non-Cash';
+              verdict = 'Exempt (Non-Cash)';
+              reasonCode = 'EXEMPT_BOX11_NON_CASH';
+              trace.push('Box 11 Cash-Only Rule: Non-cash payments (e.g., ACH, check, wire) are excluded from qualifying cash fish purchases.');
             } else if (excludedTotal > 0 && reportableTotal < spec.threshold) {
               status = 'exempt';
               badgeTone = 'green';
@@ -2401,6 +2410,7 @@
           excludedTotal: excludedTotal,
           ambiguousTotal: ambiguousTotal,
           hasAmbiguous: hasAmbiguous,
+          hasNonCashBox11: hasNonCashBox11,
           hasRawAmbiguous: hasRawAmbiguous,
           rawAmbiguousTotal: rawAmbiguousTotal,
           manualOverride: override || 'ambiguous',
@@ -2583,7 +2593,7 @@
         const maskToggle = document.getElementById('maskToggleLabel');
         if (state.piiStrippedInfo.count > 0) {
           piiBanner.classList.add('is-visible');
-          piiText.textContent = 'Privacy Shield Active: Stripped raw values from ' + state.piiStrippedInfo.columns.join(', ') + ' (' + state.piiStrippedInfo.count + ' rows) immediately in memory. Only boolean tin_present flags remain; zero digits were stored or transmitted.';
+          piiText.textContent = 'Privacy Shield Active: Stripped raw values from ' + state.piiStrippedInfo.columns.join(', ') + ' (' + state.piiStrippedInfo.count + ' cells) immediately in memory. Only boolean tin_present flags remain; zero digits were stored or transmitted.';
           maskToggle.style.display = state.piiStrippedInfo.hasMasked ? 'inline-flex' : 'none';
         } else {
           piiBanner.classList.remove('is-visible');
@@ -2705,6 +2715,8 @@
             tdRail.appendChild(sel);
           } else if (r.excludedTotal > 0 && r.reportableTotal > 0) {
             tdRail.appendChild(el('span', 'pill pill-muted', 'Split Rail'));
+          } else if (r.hasNonCashBox11 && r.reportableTotal === 0) {
+            tdRail.appendChild(el('span', 'pill pill-muted', 'Non-Cash Rail'));
           } else if (r.excludedTotal > 0) {
             tdRail.appendChild(el('span', 'pill pill-green', '1099-K Excluded'));
           } else {
