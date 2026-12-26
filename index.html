@@ -962,18 +962,19 @@
     }
 
     .tab-btn {
-      min-height: 40px;
-      padding: 0 12px;
+      min-height: 36px;
+      padding: 0 10px;
       border-radius: 999px;
       border: 1px solid var(--glass-border);
       background: var(--bg-subcard);
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -990,8 +991,8 @@
 
     .tab-count {
       font-family: var(--font-mono);
-      font-size: 11px;
-      padding: 1px 6px;
+      font-size: 10.5px;
+      padding: 1px 5px;
       border-radius: 999px;
       background: rgba(128, 128, 128, 0.16);
       color: inherit;
@@ -999,8 +1000,21 @@
 
     .export-row {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      flex-wrap: nowrap;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .export-row .btn-sm {
+      padding: 0 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 1023px) {
+      .export-row {
+        flex-wrap: wrap;
+      }
     }
 
     .search-row {
@@ -1553,6 +1567,10 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         <div id="dupAlertText"></div>
       </div>
+      <div class="alert-banner alert-dup" id="yearAlertBanner" role="status">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px;" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <div id="yearAlertText"></div>
+      </div>
     </div>
 
     <!-- 4 KPI Cards -->
@@ -1573,14 +1591,15 @@
         <div class="metric-sub" id="kpiBackupSub">0 reportable payees missing W-9</div>
       </div>
       <div class="glass-card specular-card metric-card">
-        <div class="metric-label">Potential Late-Filing Penalty</div>
+        <div class="metric-label">Late IRS-Return Penalty</div>
         <div class="metric-value is-amber" id="kpiPenaltyTotal">$0</div>
-        <select id="penaltyTierSelect" class="penalty-select" aria-label="Late filing penalty tier">
-          <option value="60">&le;30 days late ($60 / form)</option>
-          <option value="130">31d – Aug 1, 2027 ($130 / form)</option>
-          <option value="340">After Aug 1 / Unfiled ($340 / form)</option>
-          <option value="690">Intentional Disregard ($690 / form)</option>
+        <select id="penaltyTierSelect" class="penalty-select" aria-label="Late IRS return penalty tier">
+          <option value="60">&le;30d late ($60 / form)</option>
+          <option value="130">31d–Aug 1 ($130 / form)</option>
+          <option value="340">Aug 1+ / Unfiled ($340)</option>
+          <option value="690">Disregard ($690 / form)</option>
         </select>
+        <div class="metric-sub" style="margin-top:6px;">IRS return only; late recipient statements incur a separate penalty.</div>
       </div>
     </section>
 
@@ -1649,15 +1668,15 @@
           <tbody>
             <tr><td><strong>1099-NEC Box 1a</strong> — Nonemployee compensation</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes (C-Corp / S-Corp exempt)</td></tr>
             <tr><td><strong>1099-NEC Box 1a</strong> — Attorney legal service fees</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td><strong>No</strong> (always reportable)</td></tr>
-            <tr><td><strong>1099-NEC Box 2 / MISC Box 7</strong> — Direct sales</td><td class="num">$5,000</td><td class="num"><strong>$5,000</strong> (unchanged)</td><td>Yes</td></tr>
+            <tr><td><strong>1099-NEC Box 2 / MISC Box 7</strong> — Direct sales by payer for resale (not generic vendor purchases)</td><td class="num">$5,000</td><td class="num"><strong>$5,000</strong> (unchanged)</td><td>Yes</td></tr>
             <tr><td><strong>1099-MISC Box 1</strong> — Rents</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes (skip if corp / prop mgr)</td></tr>
             <tr><td><strong>1099-MISC Box 2</strong> — Royalties</td><td class="num">$10</td><td class="num"><strong>$10</strong> (unchanged)</td><td>Yes</td></tr>
             <tr><td><strong>1099-MISC Box 3</strong> — Other income / prizes</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td>Yes</td></tr>
             <tr><td><strong>1099-NEC/MISC Box 4</strong> — Backup withholding (24%)</td><td class="num">$0.01+</td><td class="num"><strong>$0.01+</strong> (any amount)</td><td><strong>No</strong></td></tr>
             <tr><td><strong>1099-MISC Box 6</strong> — Medical &amp; health care</td><td class="num">$600</td><td class="num"><strong>$2,000</strong></td><td><strong>No</strong> (always reportable)</td></tr>
             <tr><td><strong>1099-MISC Box 10</strong> — Attorney gross proceeds</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (always reportable)</td></tr>
-            <tr><td><strong>1099-MISC Box 11</strong> — Fish cash for resale</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td>Yes</td></tr>
-            <tr><td><strong>1099-K</strong> — Cards / TPSO networks</td><td class="num">$20,000 &amp; 200 tx</td><td class="num"><strong>$20,000 &amp; 200 tx</strong></td><td>N/A (excluded from NEC)</td></tr>
+            <tr><td><strong>1099-MISC Box 11</strong> — Fish cash for resale</td><td class="num">$600</td><td class="num"><strong>$600</strong> (unchanged)</td><td><strong>No</strong> (corporations reportable)</td></tr>
+            <tr><td><strong>1099-K</strong> — TPSOs &amp; payment cards</td><td class="num">TPSO: $20k &amp; &gt;200 tx<br>Cards: no min</td><td class="num"><strong>TPSO: $20k &amp; &gt;200 tx</strong><br>Cards: no min</td><td>N/A (excluded from NEC/MISC)</td></tr>
           </tbody>
         </table>
       </div>
@@ -1863,7 +1882,7 @@
         { vendor_name: 'Apex Legal Counsel Inc.', payment_date: '2026-09-22', amount: 3500.00, payment_method: 'ACH', memo: 'Contract review & legal counsel', entity_type: 'S-Corp', payment_category: 'Attorney Fees (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
         { vendor_name: 'Northwind Audio Assets', payment_date: '2026-04-04', amount: 42.00, payment_method: 'Direct Deposit', memo: 'Podcast intro royalty licensing', entity_type: 'Individual / Sole Prop', payment_category: 'Royalties (MISC-2)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
         { vendor_name: 'Jordan Reyes Coaching', payment_date: '2026-10-15', amount: 1350.00, payment_method: 'Zelle', memo: 'Executive leadership coaching', entity_type: 'Individual / Sole Prop', payment_category: 'Services (NEC)', w9_on_file: false, tin_present: false, masked_last4: '', tax_withheld: 0 },
-        { vendor_name: 'Summit Law Portal', payment_date: '2026-11-03', amount: 2400.00, payment_method: '', memo: 'Summit Law Portal payment #4421', entity_type: 'Partnership', payment_category: 'Attorney Fees (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
+        { vendor_name: 'Summit Law Portal', payment_date: '2026-11-03', amount: 2400.00, payment_method: '', memo: 'LawPay #88412', entity_type: 'Partnership', payment_category: 'Attorney Fees (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
         { vendor_name: 'BrightPath SaaS Corp', payment_date: '2026-02-20', amount: 12000.00, payment_method: 'ACH', memo: 'Annual software services', entity_type: 'C-Corp', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
         { vendor_name: 'Apex Freight & Boxes', payment_date: '2026-05-29', amount: 8400.00, payment_method: 'Check', memo: 'Corrugated cartons & LTL freight', entity_type: 'Partnership', payment_category: 'Goods / Merchandise / Freight', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
         { vendor_name: 'Elena Morales Media', payment_date: '2026-08-01', amount: 5500.00, payment_method: 'Stripe Credit Card', memo: 'Paid video production invoice', entity_type: 'Single-Member LLC', payment_category: 'Services (NEC)', w9_on_file: true, tin_present: true, masked_last4: '', tax_withheld: 0 },
@@ -1885,6 +1904,7 @@
         railOverrides: {}, // key: vendorKey -> 'ambiguous' | 'reportable' | 'excluded'
         auditResults: [],
         duplicateWarnings: [],
+        yearFilterInfo: { excludedCount: 0, excludedYears: [] },
         piiStrippedInfo: { columns: [], count: 0, hasMasked: false },
         parsedImport: { headers: [], rows: [] }
       };
@@ -1892,10 +1912,15 @@
       /* =====================================================================
        * 3. REGEX CLASSIFIERS, PARSING & SECURITY HELPERS
        * ===================================================================== */
-      const REGEX_EXCLUDED_RAIL = /\b(visa|mastercard|amex|american express|discover|credit card|cc|debit card|stripe|square|paypal g&s|goods\s*&\s*services|tpso?|shopify payments)\b/i;
+      // Strict payment_method matchers (bare "cc" allowed only on explicit method field)
+      const REGEX_EXCLUDED_METHOD = /\b(visa|mastercard|amex|american express|discover|credit card|cc|debit card|stripe|square|paypal g&s|goods\s*&\s*services|tpso?|shopify payments)\b/i;
+      // Memo fallback excludes bare "cc" to prevent "CC-104" / "CC'd owner" false positives
+      const REGEX_EXCLUDED_MEMO = /\b(visa|mastercard|amex|american express|discover|credit card|debit card|stripe|square|paypal g&s|goods\s*&\s*services|tpso?|shopify payments)\b/i;
       const REGEX_REPORTABLE_RAIL = /\b(ach|check|cheque|ck|cash|wire|zelle|direct deposit|eft|bank transfer|bill\.com ach|money order|paypal f&f|friends\s*&\s*family)\b/i;
       const REGEX_AMBIGUOUS_RAIL = /\b(paypal|venmo|lawpay|portal|online pay|payment app|cash app)\b/i;
-      const REGEX_PII_HEADER = /(tin|ein|ssn|tax[_\s-]*id|taxpayer|account[_\s-]*(num|no|#)?|acct[_\s-]*(num|no|#)?|routing)/i;
+      const REGEX_MEMO_NEGATION = /\b(not|no|non)\s+(paid\s+)?(by|via|on|with)?\s*(credit\s*card|debit\s*card|card|1099-?k|paypal|stripe|square|ach|check|wire|zelle)\b/i;
+      // Narrow PII header matcher: NEVER flags standalone GL "Account" (e.g. Rent / Legal Fees)
+      const REGEX_PII_HEADER = /(^|[\s_-])(tin|ein|ssn|tax[_\s-]*id|taxpayer([_\s-]*id)?|bank[_\s-]*(acct|account)|account[_\s-]*(num|number|no|#)|acct[_\s-]*(num|number|no|#)|routing([_\s-]*(num|number|no|#))?)($|[\s_-])/i;
 
       function neutralizeCsvCell(value) {
         const str = value === null || value === undefined ? '' : String(value);
@@ -1958,25 +1983,70 @@
         return false;
       }
 
+      function extractPaymentYear(dateStr) {
+        const s = String(dateStr || '').trim();
+        if (!s) return null;
+        // YYYY-MM-DD or YYYY/MM/DD
+        let m = s.match(/^(\d{4})[-\/\.](\d{1,2})[-\/\.](\d{1,2})/);
+        if (m) return parseInt(m[1], 10);
+        // MM/DD/YYYY or MM-DD-YYYY
+        m = s.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{4})/);
+        if (m) return parseInt(m[3], 10);
+        // MM/DD/YY
+        m = s.match(/^(\d{1,2})[-\/\.](\d{1,2})[-\/\.](\d{2})$/);
+        if (m) return 2000 + parseInt(m[3], 10);
+        // Bare 4-digit year inside date string
+        m = s.match(/\b(20\d{2})\b/);
+        if (m) return parseInt(m[1], 10);
+        return null;
+      }
+
       function classifyPaymentRail(method, memo) {
-        const combined = (String(method || '') + ' ' + String(memo || '')).trim();
-        if (!combined) {
-          return { rail: 'ambiguous', rule: 'Blank payment method & memo — review required' };
+        const m = String(method || '').trim();
+        const mem = String(memo || '').trim();
+
+        // 1. Evaluate explicit payment_method ALONE first
+        if (m) {
+          const exM = m.match(REGEX_EXCLUDED_METHOD);
+          const repM = m.match(REGEX_REPORTABLE_RAIL);
+          if (exM && repM) {
+            return { rail: 'ambiguous', rule: 'Conflicting keywords in payment method: "' + exM[0] + '" vs "' + repM[0] + '" — review required' };
+          }
+          if (exM) {
+            return { rail: 'excluded', rule: 'Matched 1099-K/Card method: "' + exM[0] + '"' };
+          }
+          if (repM) {
+            return { rail: 'reportable', rule: 'Matched Reportable method: "' + repM[0] + '"' };
+          }
+          const ambM = m.match(REGEX_AMBIGUOUS_RAIL);
+          if (ambM) {
+            return { rail: 'ambiguous', rule: 'Ambiguous portal/app method: "' + ambM[0] + '" (verify rail)' };
+          }
         }
-        // Check explicit exclusions (1099-K / card / TPSO) first
-        const exMatch = combined.match(REGEX_EXCLUDED_RAIL);
-        if (exMatch) {
-          return { rail: 'excluded', rule: 'Matched 1099-K/Card regex: "' + exMatch[0] + '"' };
+
+        // 2. Fallback to memo ONLY when payment_method is blank or unrecognized
+        if (!mem) {
+          return { rail: 'ambiguous', rule: m ? 'Unrecognized payment method "' + m.slice(0, 40) + '"' : 'Blank payment method & memo — review required' };
         }
-        const repMatch = combined.match(REGEX_REPORTABLE_RAIL);
-        if (repMatch) {
-          return { rail: 'reportable', rule: 'Matched Reportable rail regex: "' + repMatch[0] + '"' };
+        if (REGEX_MEMO_NEGATION.test(mem)) {
+          return { rail: 'ambiguous', rule: 'Negated rail phrasing in memo ("' + mem.slice(0, 44) + '") — review required' };
         }
-        const ambMatch = combined.match(REGEX_AMBIGUOUS_RAIL);
-        if (ambMatch) {
-          return { rail: 'ambiguous', rule: 'Matched Ambiguous portal/app regex: "' + ambMatch[0] + '" (verify rail)' };
+        const exMem = mem.match(REGEX_EXCLUDED_MEMO);
+        const repMem = mem.match(REGEX_REPORTABLE_RAIL);
+        if (exMem && repMem) {
+          return { rail: 'ambiguous', rule: 'Conflicting rail keywords in memo: "' + exMem[0] + '" vs "' + repMem[0] + '" — review required' };
         }
-        return { rail: 'ambiguous', rule: 'No recognized rail keyword in "' + combined.slice(0, 40) + '"' };
+        if (exMem) {
+          return { rail: 'excluded', rule: 'Memo fallback matched 1099-K/Card: "' + exMem[0] + '"' };
+        }
+        if (repMem) {
+          return { rail: 'reportable', rule: 'Memo fallback matched Reportable rail: "' + repMem[0] + '"' };
+        }
+        const ambMem = mem.match(REGEX_AMBIGUOUS_RAIL);
+        if (ambMem) {
+          return { rail: 'ambiguous', rule: 'Memo fallback matched Ambiguous portal/app: "' + ambMem[0] + '" (verify rail)' };
+        }
+        return { rail: 'ambiguous', rule: 'No recognized rail keyword in "' + (m || mem).slice(0, 40) + '"' };
       }
 
       function detectEntityType(raw) {
@@ -1999,18 +2069,21 @@
       }
 
       function detectCategory(raw) {
-        const s = String(raw || '').toLowerCase();
+        const s = String(raw || '').trim().toLowerCase();
+        // Blank/unmapped defaults to Services (NEC)
         if (!s) return 'Services (NEC)';
         if (/gross proceeds|settlement|misc[\s-]*10|box\s*10/.test(s)) return 'Attorney Gross Proceeds (MISC-10)';
         if (/attorney|legal|law/.test(s)) return 'Attorney Fees (NEC)';
         if (/royalt|misc[\s-]*2/.test(s)) return 'Royalties (MISC-2)';
         if (/medical|health|misc[\s-]*6/.test(s)) return 'Medical (MISC-6)';
-        if (/direct sale|resale|box\s*2\/7|misc[\s-]*7/.test(s)) return 'Direct Sales (Box 2/7)';
         if (/fish|misc[\s-]*11/.test(s)) return 'Fish Cash Resale (MISC-11)';
+        if (/direct sale|resale|box\s*2\/7|misc[\s-]*7/.test(s)) return 'Direct Sales (Box 2/7)';
         if (/rent|lease|misc[\s-]*1/.test(s)) return 'Rent (MISC-1)';
         if (/goods|merch|freight|shipping|inventory|supply|product/.test(s)) return 'Goods / Merchandise / Freight';
         if (/other|prize|award|misc[\s-]*3/.test(s)) return 'Other Income (MISC-3)';
-        return 'Services (NEC)';
+        if (/service|consult|contract|design|coach|marketing|dev|engineering|freelance|nec/.test(s)) return 'Services (NEC)';
+        // Non-empty but unrecognized category: route to human review instead of assuming NEC
+        return 'Uncertain / Review Required';
       }
 
       /* RFC-4180 CSV / TSV parser (zero external dependencies) */
@@ -2062,13 +2135,27 @@
         };
       }
 
-      function stripTinValue(raw) {
-        const digits = String(raw || '').replace(/\D/g, '');
-        if (!digits) return { present: false, last4: '' };
-        return {
-          present: true,
-          last4: digits.length >= 4 ? '***-**' + digits.slice(-4) : '****'
-        };
+      function parseTinField(raw) {
+        const s = String(raw || '').trim();
+        if (!s) return { present: false, last4: '', hadRawDigits: false };
+        const low = s.toLowerCase();
+        // Boolean statuses (Yes / No / True / On File / Missing)
+        if (['y', 'yes', 'true', 'on file', 'received', 'verified', 'complete', 'present'].includes(low)) {
+          return { present: true, last4: '', hadRawDigits: false };
+        }
+        if (['n', 'no', 'false', 'missing', 'none', 'pending', 'not on file', '0'].includes(low)) {
+          return { present: false, last4: '', hadRawDigits: false };
+        }
+        // Raw TIN / EIN / SSN digits -> strip immediately to boolean + optional masked last-4
+        const digits = s.replace(/\D/g, '');
+        if (digits.length >= 4) {
+          return {
+            present: true,
+            last4: '***-**' + digits.slice(-4),
+            hadRawDigits: true
+          };
+        }
+        return { present: false, last4: '', hadRawDigits: false };
       }
 
       /* =====================================================================
@@ -2088,13 +2175,15 @@
           case 'Direct Sales (Box 2/7)':
             return { form: '1099-NEC/MISC', box: 'Box 2/7', threshold: 5000, corpExempt: true, unchangedTrap: true, reasonCode: 'DIRECT_SALES_5000' };
           case 'Fish Cash Resale (MISC-11)':
-            return { form: '1099-MISC', box: 'Box 11', threshold: 600, corpExempt: true, unchangedTrap: true, reasonCode: 'MISC11_FISH_600' };
+            return { form: '1099-MISC', box: 'Box 11', threshold: 600, corpExempt: false, unchangedTrap: true, reasonCode: 'MISC11_FISH_600' };
           case 'Rent (MISC-1)':
             return { form: '1099-MISC', box: 'Box 1', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'MISC1_RENT' };
           case 'Other Income (MISC-3)':
             return { form: '1099-MISC', box: 'Box 3', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'MISC3_OTHER' };
           case 'Goods / Merchandise / Freight':
             return { form: 'EXEMPT', box: 'Goods', threshold: Infinity, corpExempt: true, unchangedTrap: false, reasonCode: 'EXEMPT_GOODS' };
+          case 'Uncertain / Review Required':
+            return { form: 'REVIEW', box: 'Uncertain', threshold: Infinity, corpExempt: false, unchangedTrap: false, reasonCode: 'CATEGORY_REVIEW_REQUIRED' };
           default:
             return { form: '1099-NEC', box: 'Box 1a', threshold: base, corpExempt: true, unchangedTrap: false, reasonCode: 'NEC1A_SERVICES' };
         }
@@ -2158,6 +2247,8 @@
         }
 
         const hasAmbiguous = ambiguousTotal !== 0;
+        const hasRawAmbiguous = txDetails.some(function (t) { return t.autoRail === 'ambiguous'; });
+        const rawAmbiguousTotal = round2(txDetails.filter(function (t) { return t.autoRail === 'ambiguous'; }).reduce(function (s, t) { return s + t.amount; }, 0));
         let status = 'exempt'; // 'reportable' | 'ambiguous' | 'warning' | 'exempt'
         let badgeTone = 'green'; // 'rose' | 'amber' | 'green' | 'muted'
         let verdict = 'Exempt';
@@ -2167,31 +2258,47 @@
         let droppedVs600 = false;
         let backupExposure = 0;
 
-        // Decision Tree (Steps 2–7)
+        trace.length = 0;
+        trace.push('Rail Separation: Gross ' + fmtMoney(grossTotal) + ' = Reportable ' + fmtMoney(reportableTotal) + ' + 1099-K Excluded ' + fmtMoney(excludedTotal) + ' + Ambiguous ' + fmtMoney(ambiguousTotal) + '.');
+        if (reportableTotal < 0 || grossTotal < 0) {
+          trace.push('Refund Check: Net negative balance detected after crediting refunds within the same payment rail.');
+        }
+
+        // Decision Tree (plain labeled lines — <ol> renders sequential numbering)
         if (taxWithheldTotal > 0) {
           status = 'reportable';
           badgeTone = 'rose';
-          formOut = spec.form === 'EXEMPT' ? '1099-NEC Box 4' : spec.form + ' (' + spec.box + ' / Box 4)';
+          formOut = (spec.form === 'EXEMPT' || spec.form === 'REVIEW') ? '1099-NEC Box 4' : spec.form + ' (' + spec.box + ' / Box 4)';
           verdict = 'REPORTABLE (Backup Tax Withheld)';
           reasonCode = 'BACKUP_WITHHOLDING_ANY_DOLLAR';
           isTrap = true;
-          trace.push('Step 2 (Backup Withholding): ' + fmtMoney(taxWithheldTotal) + ' withheld (> $0.00). ALWAYS reportable regardless of threshold or corporate status.');
+          trace.push('Backup Withholding: ' + fmtMoney(taxWithheldTotal) + ' withheld (> $0.00). ALWAYS reportable regardless of threshold or corporate status.');
         } else if (entityType === 'Foreign / W-8BEN') {
           status = 'warning';
           badgeTone = 'amber';
           formOut = 'Form W-8BEN / W-8BEN-E';
           verdict = 'VERIFY W-8BEN (Foreign)';
           reasonCode = 'FOREIGN_W8BEN_REVIEW';
-          trace.push('Step 3 (Foreign Payee): Classified as Foreign / W-8BEN. Verify W-8BEN / W-8BEN-E (not Form 1099-NEC) for foreign-performed work.');
+          trace.push('Foreign Payee: Classified as Foreign / W-8BEN. Verify W-8BEN / W-8BEN-E (not Form 1099-NEC) for foreign-performed work.');
+        } else if (category === 'Uncertain / Review Required') {
+          status = 'warning';
+          badgeTone = 'amber';
+          formOut = 'Review Category';
+          verdict = 'Review Category';
+          reasonCode = 'CATEGORY_REVIEW_REQUIRED';
+          trace.push('Category Review: Non-empty category did not match a standard 1099-NEC/MISC rule. Confirm payment type manually rather than assuming NEC.');
         } else if (category === 'Goods / Merchandise / Freight') {
           status = 'exempt';
           badgeTone = 'green';
           formOut = 'Exempt';
           verdict = 'Exempt (Goods / Freight)';
           reasonCode = 'EXEMPT_GOODS_FREIGHT';
-          trace.push('Step 4 (Goods Exemption): Merchandise, inventory, and freight payments are generally exempt from 1099-NEC/MISC.');
+          trace.push('Goods Exemption: Merchandise, inventory, and freight payments are generally exempt from 1099-NEC/MISC.');
         } else {
-          trace.push('Step 5 (Category Rule): ' + category + ' → ' + spec.form + ' ' + spec.box + ' | Active TY' + taxYear + ' threshold: ' + fmtMoneyShort(spec.threshold) + ' | Corporate exemption: ' + (spec.corpExempt ? 'Yes' : 'NO') + '.');
+          trace.push('Category Rule: ' + category + ' → ' + spec.form + ' ' + spec.box + ' | Active TY' + taxYear + ' threshold: ' + fmtMoneyShort(spec.threshold) + ' | Corporate exemption: ' + (spec.corpExempt ? 'Yes' : 'NO') + '.');
+          if (category === 'Direct Sales (Box 2/7)') {
+            trace.push('Direct Sales Note: Applies to $5,000+ of consumer products sold by the payer for resale — not generic vendor purchases.');
+          }
 
           if (isCorp && spec.corpExempt) {
             status = 'exempt';
@@ -2223,7 +2330,7 @@
             }
             if (!hasW9OrTin) {
               backupExposure = round2(reportableTotal * 0.24);
-              trace.push('Step 7 (24% Backup Withholding Exposure): Missing W-9/TIN → ' + fmtMoney(reportableTotal) + ' × 24% = ' + fmtMoney(backupExposure) + '.');
+              trace.push('Backup Withholding Exposure (24%): Missing W-9/TIN → ' + fmtMoney(reportableTotal) + ' × 24% = ' + fmtMoney(backupExposure) + '.');
             }
           } else {
             // Did it drop vs 2025 $600 rule?
@@ -2237,7 +2344,7 @@
               formOut = spec.form + ' Watch';
               verdict = 'W-9 Early Warning (' + earlyWarnPct + '%)';
               reasonCode = 'W9_EARLY_WARNING';
-              trace.push('Step 6 (Early Warning): ' + fmtMoney(reportableTotal) + ' ≥ ' + earlyWarnPct + '% of threshold (' + fmtMoney(earlyThreshold) + ') and W-9/TIN is missing. Collect W-9 before next payment.');
+              trace.push('Early Warning: ' + fmtMoney(reportableTotal) + ' ≥ ' + earlyWarnPct + '% of threshold (' + fmtMoney(earlyThreshold) + ') and W-9/TIN is missing. Collect W-9 before next payment.');
             } else if (excludedTotal > 0 && reportableTotal < spec.threshold) {
               status = 'exempt';
               badgeTone = 'green';
@@ -2269,6 +2376,7 @@
 
         return {
           key: group.key,
+          vendorKey: group.vendorKey,
           vendor_name: group.vendor_name,
           entity_type: entityType,
           payment_category: category,
@@ -2281,6 +2389,8 @@
           excludedTotal: excludedTotal,
           ambiguousTotal: ambiguousTotal,
           hasAmbiguous: hasAmbiguous,
+          hasRawAmbiguous: hasRawAmbiguous,
+          rawAmbiguousTotal: rawAmbiguousTotal,
           manualOverride: override || 'ambiguous',
           formOut: formOut,
           formType: spec.form,
@@ -2299,24 +2409,47 @@
 
       function runAudit() {
         const grouped = new Map();
+        const vendorMap = new Map();
+        let excludedOutOfYearCount = 0;
+        const excludedYearsSet = new Set();
+
         state.rawTransactions.forEach(function (tx) {
+          // For imported data, filter out payments belonging to other tax years
+          if (!state.isSample) {
+            const txYear = extractPaymentYear(tx.payment_date);
+            if (txYear !== null && txYear !== state.taxYear) {
+              excludedOutOfYearCount++;
+              excludedYearsSet.add(txYear);
+              return;
+            }
+          }
+
           const rawName = String(tx.vendor_name || 'Unnamed Vendor').trim();
-          const key = normalizeVendorKey(rawName);
-          if (!grouped.has(key)) {
-            grouped.set(key, {
-              key: key,
+          const vendorKey = normalizeVendorKey(rawName);
+          const category = detectCategory(tx.payment_category);
+          const spec = getRuleSpec(category, state.taxYear);
+          const groupKey = vendorKey + '::' + spec.form + '::' + spec.box;
+
+          if (!vendorMap.has(vendorKey)) {
+            vendorMap.set(vendorKey, { key: vendorKey, vendor_name: rawName, rawNames: new Set([rawName]) });
+          } else {
+            vendorMap.get(vendorKey).rawNames.add(rawName);
+          }
+
+          if (!grouped.has(groupKey)) {
+            grouped.set(groupKey, {
+              key: groupKey,
+              vendorKey: vendorKey,
               vendor_name: rawName,
-              rawNames: new Set([rawName]),
               entity_type: detectEntityType(tx.entity_type),
-              payment_category: detectCategory(tx.payment_category),
+              payment_category: category,
               w9_on_file: !!tx.w9_on_file,
               tin_present: !!tx.tin_present,
               masked_last4: tx.masked_last4 || '',
               txs: []
             });
           }
-          const g = grouped.get(key);
-          g.rawNames.add(rawName);
+          const g = grouped.get(groupKey);
           g.txs.push(tx);
           if (tx.w9_on_file) g.w9_on_file = true;
           if (tx.tin_present) g.tin_present = true;
@@ -2324,26 +2457,31 @@
           if (g.entity_type === 'Unknown' && tx.entity_type) g.entity_type = detectEntityType(tx.entity_type);
         });
 
-        // Fuzzy duplicate warnings
+        state.yearFilterInfo = {
+          excludedCount: excludedOutOfYearCount,
+          excludedYears: Array.from(excludedYearsSet).sort()
+        };
+
+        // Fuzzy duplicate warnings (per unique vendorKey, not across split form/box rows)
         const dupWarnings = [];
-        const groupsArr = Array.from(grouped.values());
-        groupsArr.forEach(function (g) {
-          if (g.rawNames.size > 1) {
-            dupWarnings.push('Merged spelling variations: ' + Array.from(g.rawNames).join(' / '));
+        const vendorsArr = Array.from(vendorMap.values());
+        vendorsArr.forEach(function (v) {
+          if (v.rawNames.size > 1) {
+            dupWarnings.push('Merged spelling variations: ' + Array.from(v.rawNames).join(' / '));
           }
         });
-        for (let i = 0; i < groupsArr.length; i++) {
-          for (let j = i + 1; j < groupsArr.length; j++) {
-            const a = groupsArr[i].key;
-            const b = groupsArr[j].key;
+        for (let i = 0; i < vendorsArr.length; i++) {
+          for (let j = i + 1; j < vendorsArr.length; j++) {
+            const a = vendorsArr[i].key;
+            const b = vendorsArr[j].key;
             if (a.length >= 5 && b.length >= 5 && (a.includes(b) || b.includes(a))) {
-              dupWarnings.push('Possible duplicate payee: "' + groupsArr[i].vendor_name + '" & "' + groupsArr[j].vendor_name + '"');
+              dupWarnings.push('Possible duplicate payee: "' + vendorsArr[i].vendor_name + '" & "' + vendorsArr[j].vendor_name + '"');
             }
           }
         }
         state.duplicateWarnings = dupWarnings;
 
-        state.auditResults = groupsArr.map(function (g) {
+        state.auditResults = Array.from(grouped.values()).map(function (g) {
           return evaluateVendor(g, state.taxYear, state.earlyWarnPct);
         });
 
@@ -2369,11 +2507,21 @@
         const sampleBadge = document.getElementById('sampleWatermark');
         sampleBadge.classList.toggle('is-visible', state.isSample);
 
-        // Compute KPIs
+        // Compute KPIs — count DISTINCT (vendorKey, formType) forms
         const reportable = results.filter(function (r) { return r.status === 'reportable'; });
-        const necCount = reportable.filter(function (r) { return r.formType.includes('1099-NEC'); }).length;
-        const miscCount = reportable.filter(function (r) { return r.formType.includes('1099-MISC') && !r.formType.includes('1099-NEC'); }).length;
-        const totalForms = reportable.length;
+        const distinctForms = new Set();
+        const distinctNec = new Set();
+        const distinctMisc = new Set();
+        reportable.forEach(function (r) {
+          const baseForm = r.formType.includes('1099-NEC') ? '1099-NEC' : (r.formType.includes('1099-MISC') ? '1099-MISC' : r.formType);
+          const fKey = r.vendorKey + '::' + baseForm;
+          distinctForms.add(fKey);
+          if (baseForm === '1099-NEC') distinctNec.add(fKey);
+          if (baseForm === '1099-MISC') distinctMisc.add(fKey);
+        });
+        const necCount = distinctNec.size;
+        const miscCount = distinctMisc.size;
+        const totalForms = distinctForms.size;
         const aggregateReturns = (parseInt(state.w2Count, 10) || 0) + totalForms;
 
         const droppedCount = results.filter(function (r) { return r.droppedVs600; }).length;
@@ -2423,6 +2571,15 @@
           dupText.textContent = 'Vendor Name Check: ' + state.duplicateWarnings.slice(0, 3).join(' · ') + (state.duplicateWarnings.length > 3 ? ' (+' + (state.duplicateWarnings.length - 3) + ' more)' : '');
         } else {
           dupBanner.classList.remove('is-visible');
+        }
+
+        const yearBanner = document.getElementById('yearAlertBanner');
+        const yearText = document.getElementById('yearAlertText');
+        if (state.yearFilterInfo && state.yearFilterInfo.excludedCount > 0) {
+          yearBanner.classList.add('is-visible');
+          yearText.textContent = 'Tax Year Filter Active: Excluded ' + state.yearFilterInfo.excludedCount + ' out-of-year row(s) from ' + state.yearFilterInfo.excludedYears.join(', ') + '. Switch the Tax Year toggle to audit those payments.';
+        } else {
+          yearBanner.classList.remove('is-visible');
         }
 
         // Counts
@@ -2495,14 +2652,15 @@
           // 5. 1099-K Excluded
           tr.appendChild(el('td', 'num', fmtMoney(r.excludedTotal)));
 
-          // 6. Rail Status / Override
+          // 6. Rail Status / Override (stays visible & reversible after manual override)
           const tdRail = document.createElement('td');
-          if (r.hasAmbiguous) {
+          const hasOverride = state.railOverrides[r.key] && state.railOverrides[r.key] !== 'ambiguous';
+          if (r.hasRawAmbiguous || hasOverride) {
             const sel = document.createElement('select');
             sel.className = 'override-select';
             sel.setAttribute('aria-label', 'Override payment rail for ' + r.vendor_name);
             [
-              ['ambiguous', 'Needs Review (' + fmtMoneyShort(r.ambiguousTotal) + ')'],
+              ['ambiguous', hasOverride ? 'Revert to Needs Review' : 'Needs Review (' + fmtMoneyShort(r.rawAmbiguousTotal || r.ambiguousTotal) + ')'],
               ['reportable', 'Treat as Reportable (ACH/Ck)'],
               ['excluded', 'Exclude as 1099-K (Card/TPSO)']
             ].forEach(function (opt) {
@@ -2514,7 +2672,8 @@
             });
             sel.addEventListener('change', function (e) {
               e.stopPropagation();
-              state.railOverrides[r.key] = e.target.value;
+              if (e.target.value === 'ambiguous') delete state.railOverrides[r.key];
+              else state.railOverrides[r.key] = e.target.value;
               runAudit();
             });
             tdRail.appendChild(sel);
@@ -2656,7 +2815,7 @@
           '- **Aggregate Returns (W-2s + 1099s):** ' + agg + (agg >= 10 ? ' — **MANDATORY IRS IRIS E-FILE (FIRE retired)**' : ' (below 10-return mandatory threshold)'),
           '- **Dropped vs. Old $600 Rule:** ' + dropped.length + ' vendor(s)',
           '- **24% Backup-Withholding Exposure:** ' + fmtMoney(totalExposure),
-          '- **Estimated Late-Filing Penalty (at $' + state.penaltyTier + '/form):** ' + fmtMoney(totalForms * state.penaltyTier),
+          '- **Estimated Late IRS-Return Penalty (at $' + state.penaltyTier + '/form):** ' + fmtMoney(totalForms * state.penaltyTier) + ' *(IRS return only; late recipient statements incur a separate penalty)*',
           '',
           '## Key Filing Deadlines (2027 Season for TY2026)',
           '- **Form 1099-NEC (Recipient, Paper & E-File):** Monday, February 1, 2027',
@@ -2853,10 +3012,11 @@
           return;
         }
 
-        // Detect all PII columns (mapped or unmapped) and strip immediately
+        // Detect PII columns (never strip column mapped to payment_category)
         const piiIndices = [];
         const piiNames = [];
         headers.forEach(function (h, idx) {
+          if (idx === idxMap.payment_category) return;
           if (REGEX_PII_HEADER.test(h)) {
             piiIndices.push(idx);
             piiNames.push(h);
@@ -2871,9 +3031,9 @@
 
           if (idxMap.tin_present >= 0) {
             const rawTin = cols[idxMap.tin_present] || '';
-            const res = stripTinValue(rawTin);
-            if (res.present) {
-              tinPresent = true;
+            const res = parseTinField(rawTin);
+            tinPresent = res.present;
+            if (res.hadRawDigits) {
               maskedLast4 = res.last4;
               hasMasked = true;
             }
@@ -2900,6 +3060,13 @@
             tax_withheld: idxMap.tax_withheld >= 0 ? Math.abs(parseCurrency(cols[idxMap.tax_withheld])) : 0
           };
         }).filter(function (t) { return t.vendor_name !== ''; });
+
+        // Immediately clear raw paste/file/parser state so dummy/real TINs never linger in DOM/memory
+        document.getElementById('pasteInput').value = '';
+        document.getElementById('csvFileInput').value = '';
+        document.getElementById('mapperWrap').classList.remove('is-visible');
+        document.getElementById('mapperGrid').innerHTML = '';
+        state.parsedImport = { headers: [], rows: [] };
 
         state.isSample = false;
         state.railOverrides = {};
@@ -3016,6 +3183,7 @@
       function loadSampleDataset() {
         state.isSample = true;
         state.railOverrides = {};
+        state.yearFilterInfo = { excludedCount: 0, excludedYears: [] };
         state.piiStrippedInfo = { columns: [], count: 0, hasMasked: false };
         state.rawTransactions = SAMPLE_TRANSACTIONS.map(function (t) { return Object.assign({}, t); });
         state.activeFilter = 'all';
